@@ -642,11 +642,11 @@
     </div>
   </div>
 
-  <!-- Ad Unlock Modal (W2~W12, 7-Day Pass) -->
+  <!-- Ad Unlock Modal (1 week per unlock, 1 unlock per day) -->
   <div class="modal-backdrop" id="adModal">
     <div class="modal-box">
       <h2 id="adTitle">Unlock Week 2</h2>
-      <p id="adDesc">Watch a short ad to unlock this week for 7 days.</p>
+      <p id="adDesc">Watch a short ad to unlock this week (1 unlock per day).</p>
       <button class="btn-blue" id="adWatchBtn">Watch Ad</button>
       <button class="btn-ghost" id="adCloseBtn">Cancel</button>
     </div>
@@ -700,7 +700,7 @@
       }
     });
 
-    // 2. 激勵式影片廣告（點擊 W2~W12 解鎖 7 天時呼叫）
+    // 2. 激勵式影片廣告（每天 1 次、每次解鎖 1 週）
     async function triggerRewardedAd(onSuccess) {
       const AdMob = window.Capacitor?.Plugins?.AdMob;
       if (!AdMob) {
@@ -757,9 +757,8 @@
 
     const DAILY_LIMIT = 5;
     const REST_SEC = 15;
-    const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
-    const STORAGE_KEY = 'kegel_12w_pro_v3';
-    const LEGACY_KEYS = ['kegel_12w_pro_v2', 'kegel_12w_pro_v1'];
+    const STORAGE_KEY = 'kegel_12w_pro_v5';
+    const LEGACY_KEYS = ['kegel_12w_pro_v4', 'kegel_12w_pro_v3', 'kegel_12w_pro_v2', 'kegel_12w_pro_v1'];
 
     const BADGES = [
       { id: 'first_step', icon: '🌱', enName: 'First Step', zhName: '初試啼聲', enDesc: 'Complete 1st session', zhDesc: '完成第 1 回訓練' },
@@ -791,11 +790,12 @@
         streak: 'Streak',
         days: ['M', 'T', 'W', 'T', 'F', 'S', 'S'],
         free: 'FREE',
-        adTag: '7D AD',
-        openTag: (d) => `${d}d left`,
+        adTag: 'LOCKED',
+        openTag: 'OPEN',
         statusFree: 'FREE',
-        statusUnlocked: (d) => `Unlocked · ${d} days left`,
-        statusLocked: 'Locked · 7-day ad pass',
+        statusUnlocked: 'Unlocked',
+        statusLocked: 'Locked · 1 unlock/day',
+        statusQuotaUsed: 'Daily unlock used · Come back tomorrow',
         normal: 'Progressive',
         deload: 'Deload',
         grad: 'Graduation',
@@ -829,8 +829,9 @@
         holdBtn: 'Hold 5s Squeeze Test',
         holdDone: '✓ Rhythm confirmed!',
         skip: 'Skip', next: 'Next', startW1: 'Start Week 1',
-        adTitle: (w) => `Unlock Week ${w} (7 Days)`,
-        adDesc: () => 'Watch a short ad to unlock this week for 7 days. Week 1 is always free.',
+        adTitle: (w) => `Unlock Week ${w} (1/Day)`,
+        adDesc: (w) => `Watch 1 ad to unlock Week ${w} only. Limit: 1 week unlock per day.`,
+        adQuotaUsedDesc: (w) => `You already used today's 1 unlock. Come back tomorrow to unlock Week ${w}.`,
         watchAd: 'Watch Ad',
         simulatingAd: 'Preview unlock (2s)...',
         loadingAd: 'Loading ad...',
@@ -840,7 +841,7 @@
         celTitle: 'Achievement Unlocked!', celOk: 'Awesome!',
         doneMark: 'DONE',
         capToast: 'Daily cap reached (5/5).',
-        unlockedToast: (w) => `Week ${w} unlocked for 7 days!`
+        unlockedToast: (w) => `Week ${w} unlocked! (1 unlock/day used)`
       },
       'zh-TW': {
         title: '12週節拍凱格爾訓練',
@@ -848,11 +849,12 @@
         streak: '連續打卡',
         days: ['一', '二', '三', '四', '五', '六', '日'],
         free: '免費',
-        adTag: '7天廣告',
-        openTag: (d) => `剩${d}天`,
+        adTag: '未解鎖',
+        openTag: '已解鎖',
         statusFree: '永久免費',
-        statusUnlocked: (d) => `已解鎖 · 剩餘 ${d} 天`,
-        statusLocked: '已上鎖 · 每 7 天看廣告解鎖',
+        statusUnlocked: '已解鎖',
+        statusLocked: '未解鎖 · 每天可解鎖 1 週',
+        statusQuotaUsed: '今日解鎖額度已用完 · 明日再解鎖',
         normal: '漸進週',
         deload: '恢復週',
         grad: '畢業週',
@@ -886,8 +888,9 @@
         holdBtn: '按住體驗 5 秒緊縮',
         holdDone: '✓ 已確認節奏！',
         skip: '略過', next: '下一步', startW1: '開始第 1 週訓練',
-        adTitle: (w) => `解鎖第 ${w} 週（7 天效期）`,
-        adDesc: () => '觀看一則短片，即可解鎖本週課表 7 天（W1 永久免費，W2～W12 每週 7 天需重新解鎖）。',
+        adTitle: (w) => `解鎖第 ${w} 週（每天 1 次）`,
+        adDesc: (w) => `觀看 1 次廣告只會解鎖第 ${w} 週；每天限解鎖 1 週。`,
+        adQuotaUsedDesc: (w) => `你今天已經解鎖過 1 週了，請明天再解鎖第 ${w} 週。`,
         watchAd: '看廣告解鎖',
         simulatingAd: '瀏覽器預覽解鎖中（2秒）...',
         loadingAd: '廣告載入中...',
@@ -897,7 +900,7 @@
         celTitle: '解鎖新勳章！', celOk: '太棒了！',
         doneMark: '完成',
         capToast: '今日已完成 5 回，防過度訓練安全鎖已啟動。',
-        unlockedToast: (w) => `已解鎖第 ${w} 週（有效 7 天）！`
+        unlockedToast: (w) => `已解鎖第 ${w} 週（今日解鎖額度已用完）`
       }
     };
 
@@ -926,7 +929,9 @@
       dailyDate: todayKey(),
       dailyCount: 0,
       totalSessions: 0,
-      unlockedExpiry: {},
+      unlockedWeeks: [1],
+      adUnlockDate: null,
+      adUnlockUsed: false,
       badges: [],
       sound: true,
       vibrate: true
@@ -950,6 +955,29 @@
     let audioCtx = null;
     let wakeLockSentinel = null;
 
+    function normalizeDailyState() {
+      const today = todayKey();
+      let changed = false;
+      if (state.dailyDate !== today) {
+        state.dailyDate = today;
+        state.dailyCount = 0;
+        changed = true;
+      }
+      if (state.adUnlockDate !== today) {
+        state.adUnlockDate = today;
+        state.adUnlockUsed = false;
+        changed = true;
+      }
+      if (!Array.isArray(state.unlockedWeeks)) {
+        state.unlockedWeeks = [1];
+        changed = true;
+      } else if (!state.unlockedWeeks.includes(1)) {
+        state.unlockedWeeks.unshift(1);
+        changed = true;
+      }
+      if (changed) saveState();
+    }
+
     function loadState() {
       try {
         let raw = localStorage.getItem(STORAGE_KEY);
@@ -959,20 +987,25 @@
             if (legacy) { raw = legacy; break; }
           }
         }
-        if (!raw) return { ...defaultState, unlockedExpiry: {} };
+        if (!raw) return { ...defaultState, unlockedWeeks: [1] };
         const p = JSON.parse(raw);
         const merged = {
           ...defaultState,
           ...p,
-          unlockedExpiry: (p.unlockedExpiry && typeof p.unlockedExpiry === 'object') ? { ...p.unlockedExpiry } : {}
+          unlockedWeeks: Array.isArray(p.unlockedWeeks) ? [...new Set(p.unlockedWeeks)] : [1]
         };
+        if (!merged.unlockedWeeks.includes(1)) merged.unlockedWeeks.unshift(1);
         if (merged.dailyDate !== todayKey()) {
           merged.dailyDate = todayKey();
           merged.dailyCount = 0;
         }
+        if (merged.adUnlockDate !== todayKey()) {
+          merged.adUnlockDate = todayKey();
+          merged.adUnlockUsed = false;
+        }
         return merged;
       } catch {
-        return { ...defaultState, unlockedExpiry: {} };
+        return { ...defaultState, unlockedWeeks: [1] };
       }
     }
 
@@ -980,32 +1013,13 @@
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
     }
 
-    function purgeExpiredUnlocks(now = Date.now()) {
-      let changed = false;
-      for (const [k, exp] of Object.entries(state.unlockedExpiry)) {
-        if (typeof exp !== 'number' || exp <= now) {
-          delete state.unlockedExpiry[k];
-          changed = true;
-        }
-      }
-      if (changed) saveState();
+    function isWeekUnlocked(weekNum) {
+      return weekNum === 1 || state.unlockedWeeks.includes(weekNum);
     }
 
-    function getWeekRemainingMs(weekNum, now = Date.now()) {
-      if (weekNum === 1) return Infinity;
-      const exp = state.unlockedExpiry[weekNum] ?? state.unlockedExpiry[String(weekNum)];
-      if (typeof exp !== 'number' || exp <= now) return 0;
-      return exp - now;
-    }
-
-    function isWeekUnlocked(weekNum, now = Date.now()) {
-      return weekNum === 1 || getWeekRemainingMs(weekNum, now) > 0;
-    }
-
-    function getRemainingDays(weekNum, now = Date.now()) {
-      const rem = getWeekRemainingMs(weekNum, now);
-      if (rem <= 0) return 0;
-      return Math.max(1, Math.ceil(rem / (24 * 60 * 60 * 1000)));
+    function canUnlockToday() {
+      normalizeDailyState();
+      return !state.adUnlockUsed;
     }
 
     function tr() { return I18N[state.lang] || I18N.en; }
@@ -1066,7 +1080,8 @@
       if (cue === 'tick-squeeze') {
         playToneSegment({ startFreq: 1046.5, endFreq: 1046.5, offset: 0, dur: 0.07, type: 'triangle', vol: 0.14, filterFreq: 3600 });
       } else if (cue === 'tick-relax') {
-        playToneSegment({ startFreq: 261.63, endFreq: 261.63, offset: 0, dur: 0.09, type: 'sine', vol: 0.18, filterFreq: 900 });
+        playToneSegment({ startFreq: 261.63, endFreq: 246.94, offset: 0, dur: 0.14, type: 'triangle', vol: 0.46, filterFreq: 1700 });
+        playToneSegment({ startFreq: 196.0, endFreq: 196.0, offset: 0, dur: 0.14, type: 'sine', vol: 0.34, filterFreq: 900 });
       } else if (cue === 'tick-rest') {
         playToneSegment({ startFreq: 523.25, endFreq: 523.25, offset: 0, dur: 0.06, type: 'sine', vol: 0.1, filterFreq: 1600 });
       } else if (cue === 'tick-elev-1') {
@@ -1112,8 +1127,16 @@
     }
 
     function playCountdownTick(kind, remain) {
-      if (!running || remain <= 0 || !Number.isInteger(remain)) return;
-      playCue(`tick-${kind}`);
+      if (!running || remain <= 0) return;
+      if (kind === 'relax') {
+        if (Number.isInteger(remain) || remain % 1 === 0.5) {
+          playCue('tick-relax');
+        }
+        return;
+      }
+      if (Number.isInteger(remain)) {
+        playCue(`tick-${kind}`);
+      }
     }
 
     function vibrate(pat) {
@@ -1146,7 +1169,7 @@
 
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') {
-        purgeExpiredUnlocks();
+        normalizeDailyState();
         renderUI();
         if (running) requestWakeLock();
       }
@@ -1192,9 +1215,7 @@
     }
 
     function renderUI() {
-      const now = Date.now();
-      purgeExpiredUnlocks(now);
-
+      normalizeDailyState();
       const t = tr();
       document.documentElement.lang = state.lang === 'zh-TW' ? 'zh-Hant' : 'en';
       document.getElementById('appTitle').textContent = t.title;
@@ -1229,17 +1250,17 @@
       const strip = document.getElementById('weekStrip');
       strip.innerHTML = '';
       WEEKS.forEach((w, idx) => {
-        const ok = isWeekUnlocked(w.week, now);
+        const ok = isWeekUnlocked(w.week);
         const chip = document.createElement('button');
         chip.className = `week-chip ${idx === currentWeekIdx ? 'active' : ''} ${ok ? '' : 'locked'}`;
         let tag = t.adTag;
         if (w.week === 1) tag = t.free;
-        else if (ok) tag = t.openTag(getRemainingDays(w.week, now));
+        else if (ok) tag = t.openTag;
         else tag = `🔒 ${t.adTag}`;
         chip.innerHTML = `<span>W${w.week}</span><span class="tag">${tag}</span>`;
         chip.onclick = () => {
           if (running) stopTraining(false);
-          if (!isWeekUnlocked(w.week, Date.now())) {
+          if (!isWeekUnlocked(w.week)) {
             openAdModal(idx);
             return;
           }
@@ -1250,7 +1271,7 @@
         strip.appendChild(chip);
       });
 
-      if (!isWeekUnlocked(WEEKS[currentWeekIdx].week, now)) {
+      if (!isWeekUnlocked(WEEKS[currentWeekIdx].week)) {
         currentWeekIdx = 0;
       }
 
@@ -1259,9 +1280,9 @@
       const elevTag = w.elevator ? ` · ${t.elevBadge}` : '';
       document.getElementById('planDesc').textContent = `W${w.week} · ${typeTag}`;
 
-      let statusText = t.statusLocked;
+      let statusText = canUnlockToday() ? t.statusLocked : t.statusQuotaUsed;
       if (w.week === 1) statusText = t.statusFree;
-      else if (isWeekUnlocked(w.week, now)) statusText = t.statusUnlocked(getRemainingDays(w.week, now));
+      else if (isWeekUnlocked(w.week)) statusText = t.statusUnlocked;
       document.getElementById('planBadge').textContent = statusText + elevTag;
 
       const startBtn = document.getElementById('startBtn');
@@ -1308,7 +1329,7 @@
     }
 
     function startTraining() {
-      if (!isWeekUnlocked(WEEKS[currentWeekIdx].week, Date.now())) {
+      if (!isWeekUnlocked(WEEKS[currentWeekIdx].week)) {
         openAdModal(currentWeekIdx);
         return;
       }
@@ -1358,6 +1379,7 @@
       } else if (s.kind === 'relax') {
         setCircle('relax', t.relax, formatNum(stepRemain), `${s.rep}/${s.total}`, 0);
         playCue('relax');
+        setTimeout(() => { if (running && steps[stepIdx]?.kind === 'relax') playCue('tick-relax'); }, 460);
         vibrate([150, 100, 150]);
       } else if (s.kind === 'rest') {
         setCircle('rest', t.rest, stepRemain, t.restSub, 0);
@@ -1541,13 +1563,16 @@
 
     // Ad Modal
     function openAdModal(idx) {
+      normalizeDailyState();
       pendingAdWeekIdx = idx;
       const w = WEEKS[idx];
       const t = tr();
+      const allowed = canUnlockToday();
       document.getElementById('adTitle').textContent = t.adTitle(w.week);
-      document.getElementById('adDesc').textContent = t.adDesc(w.week);
-      document.getElementById('adWatchBtn').disabled = false;
-      document.getElementById('adWatchBtn').textContent = t.watchAd;
+      document.getElementById('adDesc').textContent = allowed ? t.adDesc(w.week) : t.adQuotaUsedDesc(w.week);
+      const watchBtn = document.getElementById('adWatchBtn');
+      watchBtn.disabled = !allowed;
+      watchBtn.textContent = allowed ? t.watchAd : t.statusQuotaUsed;
       document.getElementById('adCloseBtn').textContent = t.cancel;
       document.getElementById('adModal').classList.add('open');
     }
@@ -1620,11 +1645,16 @@
 
     document.getElementById('adCloseBtn').onclick = closeAdModal;
     document.getElementById('adWatchBtn').onclick = () => {
-      if (pendingAdWeekIdx === null) return;
+      if (pendingAdWeekIdx === null || !canUnlockToday()) return;
       const idx = pendingAdWeekIdx;
       const weekNum = WEEKS[idx].week;
       triggerRewardedAd(() => {
-        state.unlockedExpiry[weekNum] = Date.now() + SEVEN_DAYS_MS;
+        normalizeDailyState();
+        if (!state.unlockedWeeks.includes(weekNum)) {
+          state.unlockedWeeks.push(weekNum);
+        }
+        state.adUnlockDate = todayKey();
+        state.adUnlockUsed = true;
         saveState();
         currentWeekIdx = idx;
         closeAdModal();
@@ -1639,7 +1669,7 @@
     document.getElementById('celOkBtn').onclick = () => document.getElementById('celebrateModal').classList.remove('open');
 
     // Boot
-    purgeExpiredUnlocks();
+    normalizeDailyState();
     renderUI();
     resetCircle();
     if (!state.onboardingDone) openOnboarding();
