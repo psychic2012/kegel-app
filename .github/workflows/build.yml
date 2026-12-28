@@ -1,0 +1,42 @@
+name: Build Android AAB
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Capacitor & AdMob
+        run: |
+          npm init -y
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor-community/admob@6
+          npx cap init "12-Week Kegel Trainer" "com.kegel.trainer12w" --web-dir=www
+          npx cap add android
+          sed -i 's|</application>|<meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-2112482267620871~7022843268"/></application>|g' android/app/src/main/AndroidManifest.xml
+          npx cap sync
+
+      - name: Sign and Build AAB
+        run: |
+          if [ ! -f release.keystore ]; then
+            keytool -genkey -v -keystore release.keystore -alias kegelkey -keyalg RSA -keysize 2048 -validity 10000 -storepass 123456 -keypass 123456 -dname "CN=Kegel, OU=App, O=Dev, L=Taipei, S=Taiwan, C=TW"
+          fi
+          cd android
+          ./gradlew bundleRelease -Pandroid.injected.signing.store.file=$(pwd)/../release.keystore -Pandroid.injected.signing.store.password=123456 -Pandroid.injected.signing.key.alias=kegelkey -Pandroid.injected.signing.key.password=123456
+
+      - name: Upload AAB and Keystore
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-release-files
+          path: |
+            android/app/build/outputs/bundle/release/app-release.aab
+            release.keystore
