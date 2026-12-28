@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B1120" />
+  <title>12-Week Kegel Trainer | 12週節拍凱格爾訓練</title>
+  <style>
+    :root {
+      --bg: #0B1120;
+      --card: #162032;
+      --card-deep: #0F172A;
+      --line: rgba(148, 163, 184, 0.16);
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --squeeze: #10B981;
+      --relax: #38BDF8;
+      --gold: #F59E0B;
+      --danger: #EF4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      overflow: hidden;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      height: 100dvh;
+      padding: calc(10px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow: hidden;
+    }
+
+    /* Top Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .wake-pill {
+      font-size: 0.64rem;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--squeeze);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      display: none;
+    }
+
+    .wake-pill.active { display: inline-block; }
+
+    .header-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.08s ease;
+    }
+
+    .icon-btn:active { transform: scale(0.94); }
+
+    /* Dashboard */
+    .dashboard {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .dash-top {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      align-items: center;
+    }
+
+    .dash-metric {
+      background: var(--card-deep);
+      border-radius: 10px;
+      padding: 6px 8px;
+      text-align: center;
+    }
+
+    .dash-metric small {
+      display: block;
+      font-size: 0.64rem;
+      color: var(--muted);
+    }
+
+    .dash-metric strong {
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .badge-btn {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(245, 158, 11, 0.08));
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      color: #FDE68A;
+      border-radius: 10px;
+      padding: 7px 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.08s ease;
+    }
+
+    .badge-btn:active { transform: scale(0.95); }
+
+    .week-dots {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+    }
+
+    .day-dot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.62rem;
+      color: var(--muted);
+    }
+
+    .day-dot span.circle-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--card-deep);
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.62rem;
+    }
+
+    .day-dot.done span.circle-dot {
+      background: var(--squeeze);
+      border-color: var(--squeeze);
+      color: #05261C;
+      font-weight: 900;
+    }
+
+    /* 12-Week Strip */
+    .week-strip {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .week-strip::-webkit-scrollbar { display: none; }
+
+    .week-chip {
+      flex: 0 0 60px;
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      padding: 5px 3px;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+      transition: transform 0.08s ease;
+    }
+    .week-chip:active { transform: scale(0.94); }
+    .week-chip.active {
+      border-color: var(--squeeze);
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--text);
+    }
+    .week-chip .tag { font-size: 0.57rem; color: var(--relax); }
+    .week-chip.locked .tag { color: var(--gold); }
+
+    .plan-strip {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 6px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.71rem;
+      color: var(--muted);
+    }
+
+    .plan-strip strong {
+      color: var(--gold);
+      white-space: nowrap;
+      font-size: 0.67rem;
+    }
+
+    /* Stage */
+    .stage {
+      flex: 1;
+      min-height: 0;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      position: relative;
+    }
+
+    .circle-wrap {
+      width: 196px;
+      height: 196px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rhythm-circle {
+      width: 122px;
+      height: 122px;
+      border-radius: 50%;
+      background: var(--card-deep);
+      border: 4px solid #475569;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px;
+      transform: scale(1);
+      transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1), background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .rhythm-circle.ready {
+      border-color: var(--gold);
+      background: rgba(245, 158, 11, 0.2);
+      box-shadow: 0 0 24px rgba(245, 158, 11, 0.35);
+      transform: scale(1.06);
+    }
+    .rhythm-circle.squeeze {
+      border-color: var(--squeeze);
+      background: radial-gradient(circle at 30% 30%, #10B981, #047857);
+      box-shadow: 0 0 38px rgba(16, 185, 129, 0.45);
+      transform: scale(1.36);
+    }
+    .rhythm-circle.relax {
+      border-color: var(--relax);
+      background: radial-gradient(circle at 30% 30%, #38BDF8, #0369A1);
+      box-shadow: 0 0 30px rgba(56, 189, 248, 0.38);
+      transform: scale(0.88);
+    }
+    .rhythm-circle.rest {
+      border-color: var(--muted);
+      background: #172554;
+      transform: scale(1);
+    }
+    .rhythm-circle.elev-1 {
+      border-color: var(--gold);
+      background: radial-gradient(circle at 30% 30%, rgba(245, 158, 11, 0.65), #78350F);
+      box-shadow: 0 0 22px rgba(245, 158, 11, 0.32);
+      transform: scale(1.12);
+    }
+    .rhythm-circle.elev-2 {
+      border-color: var(--gold);
+      background: radial-gradient(circle at 30% 30%, rgba(245, 158, 11, 0.85), #92400E);
+      box-shadow: 0 0 32px rgba(245, 158, 11, 0.48);
+      transform: scale(1.28);
+    }
+    .rhythm-circle.elev-3 {
+      border-color: var(--squeeze);
+      background: radial-gradient(circle at 30% 30%, #10B981, #B45309);
+      box-shadow: 0 0 44px rgba(245, 158, 11, 0.62);
+      transform: scale(1.44);
+    }
+
+    .phase-lbl { font-size: 0.84rem; font-weight: 800; }
+    .num-lbl { font-size: 2.15rem; font-weight: 900; line-height: 1.05; font-variant-numeric: tabular-nums; }
+    .sub-lbl { font-size: 0.66rem; color: rgba(255, 255, 255, 0.9); margin-top: 2px; }
+
+    .elevator-bar {
+      width: 100%;
+      max-width: 300px;
+      display: none;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+    .elevator-bar.show { display: grid; }
+    .floor-pill {
+      background: var(--card-deep);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 4px 2px;
+      text-align: center;
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .floor-pill.active {
+      background: rgba(245, 158, 11, 0.25);
+      border-color: var(--gold);
+      color: #FEF3C7;
+    }
+
+    .skip-btn {
+      display: none;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid var(--relax);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .skip-btn.show { display: inline-block; }
+
+    /* Controls */
+    .controls { display: flex; flex-direction: column; gap: 6px; }
+    .main-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+
+    .btn-primary {
+      background: var(--squeeze);
+      color: #05261C;
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.08s ease;
+    }
+    .btn-primary:active { transform: scale(0.97); }
+    .btn-primary.running { background: var(--danger); color: #FFF; }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 13px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.08s ease;
+    }
+    .btn-secondary:active { transform: scale(0.95); }
+
+    .chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .chip {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 5px;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.08s ease;
+    }
+    .chip:active { transform: scale(0.95); }
+    .chip.on { color: var(--text); border-color: rgba(56, 189, 248, 0.55); background: rgba(56, 189, 248, 0.14); }
+    .chip.pocket { color: #FDE68A; border-color: rgba(245, 158, 11, 0.45); }
+
+    .safety-note {
+      text-align: center;
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 9500;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 400px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-box h2 { font-size: 1.12rem; text-align: center; }
+    .modal-box p { font-size: 0.84rem; color: var(--muted); line-height: 1.55; text-align: center; }
+
+    .stepper-dots { display: flex; justify-content: center; gap: 6px; }
+    .stepper-dots span {
+      width: 24px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--card-deep);
+    }
+    .stepper-dots span.active { background: var(--squeeze); }
+
+    .hold-btn {
+      background: linear-gradient(135deg, var(--squeeze), #059669);
+      color: #042219;
+      border: none;
+      border-radius: 14px;
+      padding: 16px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+    .hold-btn.holding { transform: scale(1.04); box-shadow: 0 0 28px rgba(16, 185, 129, 0.55); }
+
+    .modal-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #271700;
+      border: none;
+      border-radius: 12px;
+      padding: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-blue {
+      background: var(--relax);
+      color: #052033;
+      border: none;
+      border-radius: 12px;
+      padding: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-blue:disabled { opacity: 0.65; cursor: wait; }
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .badge-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .badge-card {
+      background: var(--card-deep);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      opacity: 0.48;
+    }
+    .badge-card.earned {
+      opacity: 1;
+      border-color: var(--gold);
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.18);
+    }
+    .badge-card .b-icon { font-size: 1.4rem; }
+    .badge-card .b-name { font-size: 0.8rem; font-weight: 800; margin-top: 4px; color: #FEF3C7; }
+    .badge-card .b-desc { font-size: 0.68rem; color: var(--muted); margin-top: 2px; }
+
+    /* Pocket Black Screen */
+    .pocket-screen {
+      position: fixed;
+      inset: 0;
+      background: #000000;
+      z-index: 9999;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .pocket-screen.active { display: flex; }
+    .pocket-screen .p-phase { font-size: 1.25rem; color: rgba(255, 255, 255, 0.22); }
+    .pocket-screen .p-num { font-size: 3rem; font-weight: 800; color: rgba(255, 255, 255, 0.16); }
+    .pocket-screen .p-tip { font-size: 0.8rem; color: rgba(255, 255, 255, 0.14); margin-top: 20px; }
+
+    .toast {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-90px);
+      background: var(--card);
+      border: 1px solid var(--gold);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      z-index: 10001;
+      transition: transform 0.25s ease;
+      white-space: nowrap;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand-title">
+        <span id="appTitle">12-Week Kegel Trainer</span>
+        <span class="wake-pill" id="wakePill">WAKE LOCK</span>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="helpBtn">?</button>
+        <button class="icon-btn" id="langBtn">繁中</button>
+      </div>
+    </header>
+
+    <section class="dashboard">
+      <div class="dash-top">
+        <div class="dash-metric">
+          <small id="lblStreak">Streak</small>
+          <strong id="streakVal">🔥 0d</strong>
+        </div>
+        <div class="dash-metric">
+          <small id="lblToday">Today (0/5)</small>
+          <strong id="todayVal">0 / 5</strong>
+        </div>
+        <button class="badge-btn" id="badgesBtn">🏅 <span id="badgeCount">0/5</span></button>
+      </div>
+      <div class="week-dots" id="weekDots"></div>
+    </section>
+
+    <div class="week-strip" id="weekStrip"></div>
+
+    <div class="plan-strip">
+      <span id="planDesc">W1 · Progressive</span>
+      <strong id="planBadge">FREE</strong>
+    </div>
+
+    <main class="stage">
+      <div class="circle-wrap">
+        <div class="rhythm-circle" id="circle">
+          <div class="phase-lbl" id="phaseLbl">Ready</div>
+          <div class="num-lbl" id="numLbl">GO</div>
+          <div class="sub-lbl" id="subLbl">Tap Start</div>
+        </div>
+      </div>
+
+      <div class="elevator-bar" id="elevatorBar">
+        <div class="floor-pill" id="floor1">1F 30%</div>
+        <div class="floor-pill" id="floor2">2F 60%</div>
+        <div class="floor-pill" id="floor3">3F 100%</div>
+      </div>
+
+      <button class="skip-btn" id="skipBtn">Skip 15s Rest →</button>
+    </main>
+
+    <section class="controls">
+      <div class="main-row">
+        <button class="btn-primary" id="startBtn">Start Session</button>
+        <button class="btn-secondary" id="resetBtn">Reset</button>
+      </div>
+      <div class="chips">
+        <button class="chip on" id="soundBtn">🔊 Sound: ON</button>
+        <button class="chip on" id="vibBtn">📳 Vib: ON</button>
+        <button class="chip pocket" id="pocketBtn">Pocket Mode</button>
+      </div>
+    </section>
+
+    <footer class="safety-note" id="safetyNote">
+      Breathe naturally; stop immediately if you feel soreness.
+    </footer>
+  </div>
+
+  <!-- 30s Onboarding Modal -->
+  <div class="modal-backdrop" id="onboardingModal">
+    <div class="modal-box">
+      <div class="stepper-dots">
+        <span id="dot1"></span>
+        <span id="dot2"></span>
+        <span id="dot3"></span>
+      </div>
+      <h2 id="obTitle">Step 1</h2>
+      <p id="obBody"></p>
+      <button class="hold-btn" id="obHoldBtn" style="display:none;">Hold 5s Squeeze Test</button>
+      <div class="modal-row" id="obNavRow">
+        <button class="btn-ghost" id="obSkipBtn">Skip</button>
+        <button class="btn-blue" id="obNextBtn">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ad Unlock Modal (W2~W12, 7-Day Pass) -->
+  <div class="modal-backdrop" id="adModal">
+    <div class="modal-box">
+      <h2 id="adTitle">Unlock Week 2</h2>
+      <p id="adDesc">Watch a short ad to unlock this week for 7 days.</p>
+      <button class="btn-blue" id="adWatchBtn">Watch Ad</button>
+      <button class="btn-ghost" id="adCloseBtn">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Badges Modal -->
+  <div class="modal-backdrop" id="badgeModal">
+    <div class="modal-box">
+      <h2 id="badgeModalTitle">Achievements</h2>
+      <div class="badge-grid" id="badgeGrid"></div>
+      <button class="btn-ghost" id="badgeCloseBtn">Close</button>
+    </div>
+  </div>
+
+  <!-- Achievement Celebration Modal -->
+  <div class="modal-backdrop" id="celebrateModal">
+    <div class="modal-box">
+      <div style="font-size:2.4rem;text-align:center;">🏆</div>
+      <h2 id="celTitle">Badge Unlocked!</h2>
+      <p id="celDesc"></p>
+      <button class="btn-gold" id="celOkBtn">Awesome!</button>
+    </div>
+  </div>
+
+  <!-- Pocket Mode Black Screen -->
+  <div class="pocket-screen" id="pocketOverlay">
+    <div class="p-phase" id="pPhase">Pocket Mode</div>
+    <div class="p-num" id="pNum">--</div>
+    <div class="p-tip" id="pTip">Tap anywhere to wake</div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ===== 已填入你專屬 3 組編號的 Google AdMob 雙廣告模組 =====
+    const AD_CONFIG = {
+      rewardedId: 'ca-app-pub-2112482267620871/6611779720',     // 激勵廣告（解鎖週次）
+      interstitialId: 'ca-app-pub-2112482267620871/9784737977', // 插頁廣告（訓練完成）
+      isTesting: true // ⚠️ 測試與14天封閉測試期間務必保持 true，正式上架前再改為 false
+    };
+
+    // 1. App 啟動時自動初始化 AdMob
+    document.addEventListener('DOMContentLoaded', async () => {
+      const AdMob = window.Capacitor?.Plugins?.AdMob;
+      if (AdMob) {
+        try {
+          await AdMob.initialize({ initializeForTesting: AD_CONFIG.isTesting });
+        } catch (e) {
+          console.error('AdMob 初始化失敗:', e);
+        }
+      }
+    });
+
+    // 2. 激勵式影片廣告（點擊 W2~W12 解鎖 7 天時呼叫）
+    async function triggerRewardedAd(onSuccess) {
+      const AdMob = window.Capacitor?.Plugins?.AdMob;
+      if (!AdMob) {
+        const btn = document.getElementById('adWatchBtn');
+        btn.disabled = true;
+        btn.textContent = tr().simulatingAd;
+        setTimeout(() => {
+          btn.disabled = false;
+          btn.textContent = tr().watchAd;
+          if (typeof onSuccess === 'function') onSuccess();
+        }, 2000);
+        return;
+      }
+
+      const btn = document.getElementById('adWatchBtn');
+      btn.disabled = true;
+      btn.textContent = tr().loadingAd;
+
+      try {
+        const rewardListener = await AdMob.addListener('onRewardedVideoAdReward', () => {
+          btn.disabled = false;
+          btn.textContent = tr().watchAd;
+          if (typeof onSuccess === 'function') onSuccess();
+          rewardListener.remove();
+        });
+
+        await AdMob.prepareRewardVideoAd({
+          adId: AD_CONFIG.rewardedId,
+          isTesting: AD_CONFIG.isTesting
+        });
+        await AdMob.showRewardVideoAd();
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = tr().watchAd;
+        alert(tr().adError);
+      }
+    }
+
+    // 3. 插頁式全螢幕廣告（每回訓練完成結算時呼叫）
+    async function triggerInterstitialAd() {
+      const AdMob = window.Capacitor?.Plugins?.AdMob;
+      if (!AdMob) return;
+
+      try {
+        await AdMob.prepareInterstitial({
+          adId: AD_CONFIG.interstitialId,
+          isTesting: AD_CONFIG.isTesting
+        });
+        await AdMob.showInterstitial();
+      } catch (err) {
+        console.log('插頁廣告略過:', err);
+      }
+    }
+
+    const DAILY_LIMIT = 5;
+    const REST_SEC = 15;
+    const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+    const STORAGE_KEY = 'kegel_12w_pro_v3';
+    const LEGACY_KEYS = ['kegel_12w_pro_v2', 'kegel_12w_pro_v1'];
+
+    const BADGES = [
+      { id: 'first_step', icon: '🌱', enName: 'First Step', zhName: '初試啼聲', enDesc: 'Complete 1st session', zhDesc: '完成第 1 回訓練' },
+      { id: 'streak_3', icon: '🔥', enName: '3-Day Streak', zhName: '三日堅持', enDesc: '3-day check-in streak', zhDesc: '連續打卡滿 3 天' },
+      { id: 'streak_7', icon: '⚡', enName: '7-Day Pro', zhName: '一週達人', enDesc: '7-day check-in streak', zhDesc: '連續打卡滿 7 天' },
+      { id: 'elevator_master', icon: '🛗', enName: 'Elevator Master', zhName: '電梯大師', enDesc: 'Finish an elevator session', zhDesc: '完成含電梯三段式訓練' },
+      { id: 'graduate', icon: '🎓', enName: 'Graduate', zhName: '終極畢業生', enDesc: 'Complete Week 12', zhDesc: '完成第 12 週訓練' }
+    ];
+
+    const WEEKS = [
+      { week: 1,  type: 'normal',     elevator: false, slow: { sq: 3,  rx: 4, reps: 8 },  fast: { sq: 1, rx: 2,   reps: 5 } },
+      { week: 2,  type: 'normal',     elevator: false, slow: { sq: 4,  rx: 4, reps: 10 }, fast: { sq: 1, rx: 2,   reps: 8 } },
+      { week: 3,  type: 'normal',     elevator: false, slow: { sq: 5,  rx: 5, reps: 10 }, fast: { sq: 1, rx: 2,   reps: 10 } },
+      { week: 4,  type: 'deload',     elevator: false, slow: { sq: 4,  rx: 5, reps: 8 },  fast: { sq: 1, rx: 2,   reps: 8 } },
+      { week: 5,  type: 'normal',     elevator: false, slow: { sq: 6,  rx: 6, reps: 10 }, fast: { sq: 1, rx: 1.5, reps: 10 } },
+      { week: 6,  type: 'normal',     elevator: true,  slow: { sq: 7,  rx: 6, reps: 12 }, fast: { sq: 1, rx: 1.5, reps: 12 } },
+      { week: 7,  type: 'normal',     elevator: true,  slow: { sq: 8,  rx: 6, reps: 12 }, fast: { sq: 1, rx: 1.5, reps: 15 } },
+      { week: 8,  type: 'deload',     elevator: false, slow: { sq: 6,  rx: 6, reps: 10 }, fast: { sq: 1, rx: 2,   reps: 10 } },
+      { week: 9,  type: 'normal',     elevator: true,  slow: { sq: 8,  rx: 5, reps: 12 }, fast: { sq: 1, rx: 1,   reps: 15 } },
+      { week: 10, type: 'normal',     elevator: true,  slow: { sq: 10, rx: 6, reps: 10 }, fast: { sq: 1, rx: 1,   reps: 15 } },
+      { week: 11, type: 'normal',     elevator: true,  slow: { sq: 10, rx: 5, reps: 12 }, fast: { sq: 1, rx: 1,   reps: 20 } },
+      { week: 12, type: 'graduation', elevator: true,  slow: { sq: 10, rx: 5, reps: 12 }, fast: { sq: 1, rx: 1,   reps: 20 } }
+    ];
+
+    const I18N = {
+      en: {
+        title: '12-Week Kegel Trainer',
+        langBtn: '繁中',
+        streak: 'Streak',
+        days: ['M', 'T', 'W', 'T', 'F', 'S', 'S'],
+        free: 'FREE',
+        adTag: '7D AD',
+        openTag: (d) => `${d}d left`,
+        statusFree: 'FREE',
+        statusUnlocked: (d) => `Unlocked · ${d} days left`,
+        statusLocked: 'Locked · 7-day ad pass',
+        normal: 'Progressive',
+        deload: 'Deload',
+        grad: 'Graduation',
+        elevBadge: '+Elevator',
+        ready: 'Ready',
+        tapStart: 'Tap Start',
+        prep: 'Get Ready',
+        prepSub: 'Breathe naturally',
+        squeeze: 'Squeeze',
+        relax: 'Relax',
+        rest: 'Rest',
+        restSub: 'Slow → Fast',
+        elevTitle: 'Elevator',
+        f1: '1F 30%', f2: '2F 60%', f3: '3F 100%',
+        skipRest: 'Skip 15s Rest →',
+        start: 'Start Session',
+        stop: 'Stop Session',
+        capBtn: 'Daily Limit (5/5)',
+        reset: 'Reset',
+        soundOn: '🔊 Sound: ON', soundOff: '🔇 Sound: OFF',
+        vibOn: '📳 Vib: ON', vibOff: '📴 Vib: OFF',
+        pocket: 'Pocket Mode',
+        pocketTip: 'Tap anywhere to wake',
+        safety: 'Breathe naturally; stop immediately if you feel soreness.',
+        ob1Title: '1. Find the Muscle',
+        ob1Body: 'Imagine gently lifting your pelvic floor as if holding urine or gas. Keep thighs, glutes, and abs soft.',
+        ob2Title: '2. Sync Your Breath',
+        ob2Body: 'Lift on exhale, release completely on inhale. Never hold your breath.',
+        ob3Title: '3. 5s Squeeze Test',
+        ob3Body: 'Press and hold the button below for 5 seconds to test circle expansion, audio, and vibration.',
+        holdBtn: 'Hold 5s Squeeze Test',
+        holdDone: '✓ Rhythm confirmed!',
+        skip: 'Skip', next: 'Next', startW1: 'Start Week 1',
+        adTitle: (w) => `Unlock Week ${w} (7 Days)`,
+        adDesc: () => 'Watch a short ad to unlock this week for 7 days. Week 1 is always free.',
+        watchAd: 'Watch Ad',
+        simulatingAd: 'Preview unlock (2s)...',
+        loadingAd: 'Loading ad...',
+        adError: 'Ad is loading. Please check your connection and try again.',
+        cancel: 'Cancel',
+        badgeModalTitle: 'Achievements', close: 'Close',
+        celTitle: 'Achievement Unlocked!', celOk: 'Awesome!',
+        doneMark: 'DONE',
+        capToast: 'Daily cap reached (5/5).',
+        unlockedToast: (w) => `Week ${w} unlocked for 7 days!`
+      },
+      'zh-TW': {
+        title: '12週節拍凱格爾訓練',
+        langBtn: 'EN',
+        streak: '連續打卡',
+        days: ['一', '二', '三', '四', '五', '六', '日'],
+        free: '免費',
+        adTag: '7天廣告',
+        openTag: (d) => `剩${d}天`,
+        statusFree: '永久免費',
+        statusUnlocked: (d) => `已解鎖 · 剩餘 ${d} 天`,
+        statusLocked: '已上鎖 · 每 7 天看廣告解鎖',
+        normal: '漸進週',
+        deload: '恢復週',
+        grad: '畢業週',
+        elevBadge: '+電梯三段',
+        ready: '準備',
+        tapStart: '點擊開始',
+        prep: '準備開始',
+        prepSub: '自然呼吸勿憋氣',
+        squeeze: '緊縮',
+        relax: '放鬆',
+        rest: '中場休息',
+        restSub: '慢肌 → 快肌',
+        elevTitle: '電梯三段',
+        f1: '1樓 30%', f2: '2樓 60%', f3: '3樓 100%',
+        skipRest: '跳過 15 秒休息 →',
+        start: '開始訓練',
+        stop: '停止訓練',
+        capBtn: '今日已達上限 (5/5)',
+        reset: '重置',
+        soundOn: '🔊 音效：開', soundOff: '🔇 音效：關',
+        vibOn: '📳 震動：開', vibOff: '📴 震動：關',
+        pocket: '口袋盲操',
+        pocketTip: '點擊螢幕任意處喚醒',
+        safety: '自然呼吸勿憋氣，若感到肌肉痠痛請立即休息。',
+        ob1Title: '1. 找準骨盆底肌',
+        ob1Body: '想像在忍住排尿或排氣時，骨盆底肌微微向上提收；大腿、臀部與腹部保持柔軟不代償。',
+        ob2Title: '2. 呼吸配合節拍',
+        ob2Body: '吐氣時向上收緊、吸氣時徹底放鬆，全程自然呼吸，切勿憋氣。',
+        ob3Title: '3. 5 秒實戰測試',
+        ob3Body: '按住下方按鈕 5 秒，體驗圓圈放大、提示音與震動回饋，確認節奏後開始第 1 週。',
+        holdBtn: '按住體驗 5 秒緊縮',
+        holdDone: '✓ 已確認節奏！',
+        skip: '略過', next: '下一步', startW1: '開始第 1 週訓練',
+        adTitle: (w) => `解鎖第 ${w} 週（7 天效期）`,
+        adDesc: () => '觀看一則短片，即可解鎖本週課表 7 天（W1 永久免費，W2～W12 每週 7 天需重新解鎖）。',
+        watchAd: '看廣告解鎖',
+        simulatingAd: '瀏覽器預覽解鎖中（2秒）...',
+        loadingAd: '廣告載入中...',
+        adError: '廣告載入中，請確認網路連線後再試一次',
+        cancel: '取消',
+        badgeModalTitle: '成就勳章牆', close: '關閉',
+        celTitle: '解鎖新勳章！', celOk: '太棒了！',
+        doneMark: '完成',
+        capToast: '今日已完成 5 回，防過度訓練安全鎖已啟動。',
+        unlockedToast: (w) => `已解鎖第 ${w} 週（有效 7 天）！`
+      }
+    };
+
+    function todayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function yesterdayKey() {
+      const d = new Date();
+      d.setDate(d.getDate() - 1);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function detectLang() {
+      const l = (navigator.language || '').toLowerCase();
+      return (l.startsWith('zh-tw') || l.startsWith('zh-hk')) ? 'zh-TW' : 'en';
+    }
+
+    const defaultState = {
+      onboardingDone: false,
+      lang: detectLang(),
+      streak: 0,
+      lastCheckinDate: null,
+      weekCheckins: [],
+      dailyDate: todayKey(),
+      dailyCount: 0,
+      totalSessions: 0,
+      unlockedExpiry: {},
+      badges: [],
+      sound: true,
+      vibrate: true
+    };
+
+    let state = loadState();
+    let currentWeekIdx = 0;
+    let pendingAdWeekIdx = null;
+
+    // Onboarding hold test
+    let obStep = 1;
+    let holdTimer = null;
+    let holdSec = 0;
+
+    // Session runner
+    let running = false;
+    let steps = [];
+    let stepIdx = 0;
+    let stepRemain = 0;
+    let tickTimer = null;
+    let audioCtx = null;
+    let wakeLockSentinel = null;
+
+    function loadState() {
+      try {
+        let raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          for (const k of LEGACY_KEYS) {
+            const legacy = localStorage.getItem(k);
+            if (legacy) { raw = legacy; break; }
+          }
+        }
+        if (!raw) return { ...defaultState, unlockedExpiry: {} };
+        const p = JSON.parse(raw);
+        const merged = {
+          ...defaultState,
+          ...p,
+          unlockedExpiry: (p.unlockedExpiry && typeof p.unlockedExpiry === 'object') ? { ...p.unlockedExpiry } : {}
+        };
+        if (merged.dailyDate !== todayKey()) {
+          merged.dailyDate = todayKey();
+          merged.dailyCount = 0;
+        }
+        return merged;
+      } catch {
+        return { ...defaultState, unlockedExpiry: {} };
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    function purgeExpiredUnlocks(now = Date.now()) {
+      let changed = false;
+      for (const [k, exp] of Object.entries(state.unlockedExpiry)) {
+        if (typeof exp !== 'number' || exp <= now) {
+          delete state.unlockedExpiry[k];
+          changed = true;
+        }
+      }
+      if (changed) saveState();
+    }
+
+    function getWeekRemainingMs(weekNum, now = Date.now()) {
+      if (weekNum === 1) return Infinity;
+      const exp = state.unlockedExpiry[weekNum] ?? state.unlockedExpiry[String(weekNum)];
+      if (typeof exp !== 'number' || exp <= now) return 0;
+      return exp - now;
+    }
+
+    function isWeekUnlocked(weekNum, now = Date.now()) {
+      return weekNum === 1 || getWeekRemainingMs(weekNum, now) > 0;
+    }
+
+    function getRemainingDays(weekNum, now = Date.now()) {
+      const rem = getWeekRemainingMs(weekNum, now);
+      if (rem <= 0) return 0;
+      return Math.max(1, Math.ceil(rem / (24 * 60 * 60 * 1000)));
+    }
+
+    function tr() { return I18N[state.lang] || I18N.en; }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function initAudio() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+    }
+
+    function playToneSegment({ startFreq, endFreq, offset, dur, type = 'triangle', vol = 0.28, filterFreq = 4200, filterEnd = null }) {
+      if (!state.sound || !audioCtx) return;
+      try {
+        const t0 = audioCtx.currentTime + offset;
+        const t1 = t0 + dur;
+        const osc = audioCtx.createOscillator();
+        const filter = audioCtx.createBiquadFilter();
+        const gain = audioCtx.createGain();
+
+        osc.type = type;
+        osc.frequency.setValueAtTime(startFreq, t0);
+        if (typeof endFreq === 'number' && endFreq !== startFreq) {
+          osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), t1);
+        }
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(filterFreq, t0);
+        if (typeof filterEnd === 'number') {
+          filter.frequency.exponentialRampToValueAtTime(Math.max(120, filterEnd), t1);
+        }
+
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.linearRampToValueAtTime(vol, t0 + Math.min(0.025, dur * 0.25));
+        gain.gain.exponentialRampToValueAtTime(0.0001, t1);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(t0);
+        osc.stop(t1 + 0.03);
+      } catch {}
+    }
+
+    // 高度可辨識的四種主提示音 + 各步驟全程一致的倒數音色
+    function playCue(cue) {
+      if (!state.sound || !audioCtx) return;
+      if (cue === 'tick-squeeze') {
+        playToneSegment({ startFreq: 1046.5, endFreq: 1046.5, offset: 0, dur: 0.07, type: 'triangle', vol: 0.14, filterFreq: 3600 });
+      } else if (cue === 'tick-relax') {
+        playToneSegment({ startFreq: 261.63, endFreq: 261.63, offset: 0, dur: 0.09, type: 'sine', vol: 0.18, filterFreq: 900 });
+      } else if (cue === 'tick-rest') {
+        playToneSegment({ startFreq: 523.25, endFreq: 523.25, offset: 0, dur: 0.06, type: 'sine', vol: 0.1, filterFreq: 1600 });
+      } else if (cue === 'tick-elev-1') {
+        playToneSegment({ startFreq: 587.33, endFreq: 587.33, offset: 0, dur: 0.07, type: 'triangle', vol: 0.13, filterFreq: 2400 });
+      } else if (cue === 'tick-elev-2') {
+        playToneSegment({ startFreq: 783.99, endFreq: 783.99, offset: 0, dur: 0.07, type: 'triangle', vol: 0.14, filterFreq: 3000 });
+      } else if (cue === 'tick-elev-3') {
+        playToneSegment({ startFreq: 987.77, endFreq: 987.77, offset: 0, dur: 0.07, type: 'triangle', vol: 0.15, filterFreq: 3600 });
+      } else if (cue === 'start') {
+        playToneSegment({ startFreq: 480, endFreq: 480, offset: 0,    dur: 0.08, type: 'square', vol: 0.14, filterFreq: 1800 });
+        playToneSegment({ startFreq: 480, endFreq: 480, offset: 0.11, dur: 0.08, type: 'square', vol: 0.14, filterFreq: 1800 });
+        playToneSegment({ startFreq: 640, endFreq: 720, offset: 0.22, dur: 0.16, type: 'triangle', vol: 0.22, filterFreq: 2600 });
+      } else if (cue === 'squeeze') {
+        playToneSegment({ startFreq: 520, endFreq: 1180, offset: 0,    dur: 0.22, type: 'sawtooth', vol: 0.18, filterFreq: 1200, filterEnd: 4600 });
+        playToneSegment({ startFreq: 1046.5, endFreq: 1174.66, offset: 0.16, dur: 0.16, type: 'triangle', vol: 0.24, filterFreq: 4200 });
+      } else if (cue === 'relax') {
+        playToneSegment({ startFreq: 340, endFreq: 135, offset: 0,    dur: 0.42, type: 'sine', vol: 0.34, filterFreq: 950, filterEnd: 260 });
+        playToneSegment({ startFreq: 220, endFreq: 110, offset: 0.06, dur: 0.36, type: 'triangle', vol: 0.12, filterFreq: 520, filterEnd: 200 });
+      } else if (cue === 'complete') {
+        const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+        notes.forEach((f, i) => {
+          const isLast = i === notes.length - 1;
+          playToneSegment({
+            startFreq: f,
+            endFreq: f,
+            offset: i * 0.095,
+            dur: isLast ? 0.65 : 0.2,
+            type: isLast ? 'sine' : 'triangle',
+            vol: isLast ? 0.3 : 0.22,
+            filterFreq: 4800,
+            filterEnd: isLast ? 1800 : 4200
+          });
+        });
+      } else if (cue === 'rest') {
+        playToneSegment({ startFreq: 440, endFreq: 392, offset: 0, dur: 0.22, type: 'sine', vol: 0.18, filterFreq: 1200 });
+      } else if (cue === 'elev-1') {
+        playToneSegment({ startFreq: 523.25, endFreq: 587.33, offset: 0, dur: 0.16, type: 'triangle', vol: 0.22, filterFreq: 2400 });
+      } else if (cue === 'elev-2') {
+        playToneSegment({ startFreq: 698.46, endFreq: 783.99, offset: 0, dur: 0.18, type: 'triangle', vol: 0.24, filterFreq: 3200 });
+      } else if (cue === 'elev-3') {
+        playToneSegment({ startFreq: 932.33, endFreq: 1174.66, offset: 0, dur: 0.22, type: 'sawtooth', vol: 0.18, filterFreq: 4400 });
+      }
+    }
+
+    function playCountdownTick(kind, remain) {
+      if (!running || remain <= 0 || !Number.isInteger(remain)) return;
+      playCue(`tick-${kind}`);
+    }
+
+    function vibrate(pat) {
+      if (!state.vibrate || !navigator.vibrate) return;
+      try { navigator.vibrate(pat); } catch {}
+    }
+
+    // Screen Wake Lock API
+    async function requestWakeLock() {
+      if (!('wakeLock' in navigator)) return;
+      try {
+        wakeLockSentinel = await navigator.wakeLock.request('screen');
+        document.getElementById('wakePill').classList.add('active');
+        wakeLockSentinel.addEventListener('release', () => {
+          wakeLockSentinel = null;
+          document.getElementById('wakePill').classList.remove('active');
+        });
+      } catch {}
+    }
+
+    async function releaseWakeLock() {
+      try {
+        if (wakeLockSentinel) {
+          await wakeLockSentinel.release();
+          wakeLockSentinel = null;
+        }
+      } catch {}
+      document.getElementById('wakePill').classList.remove('active');
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        purgeExpiredUnlocks();
+        renderUI();
+        if (running) requestWakeLock();
+      }
+    });
+
+    function buildSteps(w) {
+      const list = [];
+      for (let i = 1; i <= w.slow.reps; i++) {
+        list.push({ kind: 'squeeze', group: 'slow', rep: i, total: w.slow.reps, sec: w.slow.sq });
+        list.push({ kind: 'relax',   group: 'slow', rep: i, total: w.slow.reps, sec: w.slow.rx });
+      }
+      list.push({ kind: 'rest', group: 'rest', rep: 0, total: 0, sec: REST_SEC });
+      for (let i = 1; i <= w.fast.reps; i++) {
+        list.push({ kind: 'squeeze', group: 'fast', rep: i, total: w.fast.reps, sec: w.fast.sq });
+        list.push({ kind: 'relax',   group: 'fast', rep: i, total: w.fast.reps, sec: w.fast.rx });
+      }
+      if (w.elevator) {
+        for (let i = 1; i <= 3; i++) {
+          list.push({ kind: 'elev-1', group: 'elev', rep: i, total: 3, sec: 2 });
+          list.push({ kind: 'elev-2', group: 'elev', rep: i, total: 3, sec: 2 });
+          list.push({ kind: 'elev-3', group: 'elev', rep: i, total: 3, sec: 2 });
+          list.push({ kind: 'relax',  group: 'elev', rep: i, total: 3, sec: 4 });
+        }
+      }
+      return list;
+    }
+
+    function formatNum(v) {
+      return Number.isInteger(v) ? String(v) : v.toFixed(1);
+    }
+
+    function getCurrentWeekKeys() {
+      const now = new Date();
+      const day = now.getDay();
+      const mondayOffset = day === 0 ? -6 : 1 - day;
+      const keys = [];
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(now);
+        d.setDate(now.getDate() + mondayOffset + i);
+        keys.push(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`);
+      }
+      return keys;
+    }
+
+    function renderUI() {
+      const now = Date.now();
+      purgeExpiredUnlocks(now);
+
+      const t = tr();
+      document.documentElement.lang = state.lang === 'zh-TW' ? 'zh-Hant' : 'en';
+      document.getElementById('appTitle').textContent = t.title;
+      document.getElementById('langBtn').textContent = t.langBtn;
+      document.getElementById('lblStreak').textContent = t.streak;
+      document.getElementById('lblToday').textContent = state.lang === 'zh-TW' ? `今日 (${state.dailyCount}/${DAILY_LIMIT})` : `Today (${state.dailyCount}/${DAILY_LIMIT})`;
+      document.getElementById('streakVal').textContent = `🔥 ${state.streak}${state.lang === 'zh-TW' ? '天' : 'd'}`;
+      document.getElementById('todayVal').textContent = `${state.dailyCount} / ${DAILY_LIMIT}`;
+      document.getElementById('badgeCount').textContent = `${state.badges.length}/${BADGES.length}`;
+      document.getElementById('safetyNote').textContent = t.safety;
+      document.getElementById('resetBtn').textContent = t.reset;
+      document.getElementById('pocketBtn').textContent = t.pocket;
+      document.getElementById('pTip').textContent = t.pocketTip;
+      document.getElementById('skipBtn').textContent = t.skipRest;
+      document.getElementById('floor1').textContent = t.f1;
+      document.getElementById('floor2').textContent = t.f2;
+      document.getElementById('floor3').textContent = t.f3;
+
+      // Mon-Sun dots
+      const keys = getCurrentWeekKeys();
+      const dotsEl = document.getElementById('weekDots');
+      dotsEl.innerHTML = '';
+      keys.forEach((k, idx) => {
+        const done = state.weekCheckins.includes(k);
+        const div = document.createElement('div');
+        div.className = `day-dot ${done ? 'done' : ''}`;
+        div.innerHTML = `<span>${t.days[idx]}</span><span class="circle-dot">${done ? '✓' : ''}</span>`;
+        dotsEl.appendChild(div);
+      });
+
+      // 12-week strip
+      const strip = document.getElementById('weekStrip');
+      strip.innerHTML = '';
+      WEEKS.forEach((w, idx) => {
+        const ok = isWeekUnlocked(w.week, now);
+        const chip = document.createElement('button');
+        chip.className = `week-chip ${idx === currentWeekIdx ? 'active' : ''} ${ok ? '' : 'locked'}`;
+        let tag = t.adTag;
+        if (w.week === 1) tag = t.free;
+        else if (ok) tag = t.openTag(getRemainingDays(w.week, now));
+        else tag = `🔒 ${t.adTag}`;
+        chip.innerHTML = `<span>W${w.week}</span><span class="tag">${tag}</span>`;
+        chip.onclick = () => {
+          if (running) stopTraining(false);
+          if (!isWeekUnlocked(w.week, Date.now())) {
+            openAdModal(idx);
+            return;
+          }
+          currentWeekIdx = idx;
+          renderUI();
+          resetCircle();
+        };
+        strip.appendChild(chip);
+      });
+
+      if (!isWeekUnlocked(WEEKS[currentWeekIdx].week, now)) {
+        currentWeekIdx = 0;
+      }
+
+      const w = WEEKS[currentWeekIdx];
+      const typeTag = w.type === 'deload' ? t.deload : (w.type === 'graduation' ? t.grad : t.normal);
+      const elevTag = w.elevator ? ` · ${t.elevBadge}` : '';
+      document.getElementById('planDesc').textContent = `W${w.week} · ${typeTag}`;
+
+      let statusText = t.statusLocked;
+      if (w.week === 1) statusText = t.statusFree;
+      else if (isWeekUnlocked(w.week, now)) statusText = t.statusUnlocked(getRemainingDays(w.week, now));
+      document.getElementById('planBadge').textContent = statusText + elevTag;
+
+      const startBtn = document.getElementById('startBtn');
+      if (running) {
+        startBtn.disabled = false;
+        startBtn.textContent = t.stop;
+        startBtn.classList.add('running');
+      } else if (state.dailyCount >= DAILY_LIMIT) {
+        startBtn.disabled = true;
+        startBtn.textContent = t.capBtn;
+        startBtn.classList.remove('running');
+      } else {
+        startBtn.disabled = false;
+        startBtn.textContent = t.start;
+        startBtn.classList.remove('running');
+      }
+
+      document.getElementById('soundBtn').classList.toggle('on', state.sound);
+      document.getElementById('soundBtn').textContent = state.sound ? t.soundOn : t.soundOff;
+      document.getElementById('vibBtn').classList.toggle('on', state.vibrate);
+      document.getElementById('vibBtn').textContent = state.vibrate ? t.vibOn : t.vibOff;
+    }
+
+    function setCircle(cls, phase, num, sub, elevFloor = 0) {
+      const c = document.getElementById('circle');
+      c.className = `rhythm-circle ${cls}`;
+      document.getElementById('phaseLbl').textContent = phase;
+      document.getElementById('numLbl').textContent = num;
+      document.getElementById('subLbl').textContent = sub;
+      document.getElementById('pPhase').textContent = phase;
+      document.getElementById('pNum').textContent = num;
+      document.getElementById('skipBtn').classList.toggle('show', running && cls === 'rest');
+
+      const bar = document.getElementById('elevatorBar');
+      bar.classList.toggle('show', running && elevFloor > 0);
+      ['floor1', 'floor2', 'floor3'].forEach((id, i) => {
+        document.getElementById(id).classList.toggle('active', elevFloor === i + 1);
+      });
+    }
+
+    function resetCircle() {
+      const w = WEEKS[currentWeekIdx];
+      setCircle('', `W${w.week}`, 'GO', tr().tapStart, 0);
+    }
+
+    function startTraining() {
+      if (!isWeekUnlocked(WEEKS[currentWeekIdx].week, Date.now())) {
+        openAdModal(currentWeekIdx);
+        return;
+      }
+      if (state.dailyCount >= DAILY_LIMIT) {
+        showToast(tr().capToast);
+        return;
+      }
+      initAudio();
+      requestWakeLock();
+      running = true;
+      renderUI();
+
+      const t = tr();
+      let prep = 3;
+      setCircle('ready', t.prep, prep, t.prepSub, 0);
+      playCue('start');
+
+      clearInterval(tickTimer);
+      tickTimer = setInterval(() => {
+        prep--;
+        if (prep > 0) {
+          setCircle('ready', t.prep, prep, t.prepSub, 0);
+          playCue('start');
+        } else {
+          clearInterval(tickTimer);
+          steps = buildSteps(WEEKS[currentWeekIdx]);
+          stepIdx = 0;
+          runStep();
+        }
+      }, 1000);
+    }
+
+    function runStep() {
+      if (!running) return;
+      if (stepIdx >= steps.length) {
+        completeSession();
+        return;
+      }
+      const t = tr();
+      const s = steps[stepIdx];
+      stepRemain = s.sec;
+
+      if (s.kind === 'squeeze') {
+        setCircle('squeeze', t.squeeze, formatNum(stepRemain), `${s.rep}/${s.total}`, 0);
+        playCue('squeeze');
+        vibrate(400);
+      } else if (s.kind === 'relax') {
+        setCircle('relax', t.relax, formatNum(stepRemain), `${s.rep}/${s.total}`, 0);
+        playCue('relax');
+        vibrate([150, 100, 150]);
+      } else if (s.kind === 'rest') {
+        setCircle('rest', t.rest, stepRemain, t.restSub, 0);
+        playCue('rest');
+      } else if (s.kind === 'elev-1') {
+        setCircle('elev-1', `${t.elevTitle} 1F`, stepRemain, `${s.rep}/3 · 30%`, 1);
+        playCue('elev-1');
+        vibrate(120);
+      } else if (s.kind === 'elev-2') {
+        setCircle('elev-2', `${t.elevTitle} 2F`, stepRemain, `${s.rep}/3 · 60%`, 2);
+        playCue('elev-2');
+        vibrate(180);
+      } else if (s.kind === 'elev-3') {
+        setCircle('elev-3', `${t.elevTitle} 3F`, stepRemain, `${s.rep}/3 · 100%`, 3);
+        playCue('elev-3');
+        vibrate(260);
+      }
+
+      clearInterval(tickTimer);
+      const intervalMs = Number.isInteger(s.sec) ? 1000 : 500;
+      const delta = intervalMs / 1000;
+
+      tickTimer = setInterval(() => {
+        stepRemain = Math.max(0, Number((stepRemain - delta).toFixed(1)));
+        if (stepRemain > 0) {
+          playCountdownTick(s.kind, stepRemain);
+          if (s.kind.startsWith('elev-')) {
+            const fl = Number(s.kind.split('-')[1]);
+            const pct = fl === 1 ? '30%' : (fl === 2 ? '60%' : '100%');
+            setCircle(s.kind, `${t.elevTitle} ${fl}F`, formatNum(stepRemain), `${s.rep}/3 · ${pct}`, fl);
+          } else {
+            const lbl = s.kind === 'squeeze' ? t.squeeze : (s.kind === 'relax' ? t.relax : t.rest);
+            const sub = s.kind === 'rest' ? t.restSub : `${s.rep}/${s.total}`;
+            setCircle(s.kind, lbl, formatNum(stepRemain), sub, 0);
+          }
+        } else {
+          clearInterval(tickTimer);
+          stepIdx++;
+          runStep();
+        }
+      }, intervalMs);
+    }
+
+    function stopTraining(completed) {
+      running = false;
+      clearInterval(tickTimer);
+      tickTimer = null;
+      releaseWakeLock();
+      document.getElementById('skipBtn').classList.remove('show');
+      document.getElementById('elevatorBar').classList.remove('show');
+      if (!completed) {
+        vibrate(0);
+        renderUI();
+        resetCircle();
+      }
+    }
+
+    function awardBadge(id) {
+      if (state.badges.includes(id)) return null;
+      state.badges.push(id);
+      return BADGES.find(b => b.id === id) || null;
+    }
+
+    function completeSession() {
+      const w = WEEKS[currentWeekIdx];
+      stopTraining(true);
+
+      const today = todayKey();
+      if (state.lastCheckinDate !== today) {
+        state.streak = (state.lastCheckinDate === yesterdayKey()) ? state.streak + 1 : 1;
+        state.lastCheckinDate = today;
+      }
+      if (!state.weekCheckins.includes(today)) state.weekCheckins.push(today);
+
+      state.dailyDate = today;
+      state.dailyCount = Math.min(DAILY_LIMIT, state.dailyCount + 1);
+      state.totalSessions += 1;
+
+      const newlyEarned = [];
+      if (state.totalSessions >= 1) { const b = awardBadge('first_step'); if (b) newlyEarned.push(b); }
+      if (state.streak >= 3) { const b = awardBadge('streak_3'); if (b) newlyEarned.push(b); }
+      if (state.streak >= 7) { const b = awardBadge('streak_7'); if (b) newlyEarned.push(b); }
+      if (w.elevator) { const b = awardBadge('elevator_master'); if (b) newlyEarned.push(b); }
+      if (w.week === 12) { const b = awardBadge('graduate'); if (b) newlyEarned.push(b); }
+
+      saveState();
+      renderUI();
+
+      const t = tr();
+      setCircle('squeeze', t.doneMark, '✓', `${state.dailyCount}/${DAILY_LIMIT}`, 0);
+      playCue('complete');
+      vibrate([150, 80, 150, 80, 260]);
+
+      if (newlyEarned.length > 0) {
+        const b = newlyEarned[0];
+        document.getElementById('celTitle').textContent = `${b.icon} ${state.lang === 'zh-TW' ? b.zhName : b.enName}`;
+        document.getElementById('celDesc').textContent = state.lang === 'zh-TW' ? b.zhDesc : b.enDesc;
+        document.getElementById('celebrateModal').classList.add('open');
+      }
+
+      triggerInterstitialAd();
+    }
+
+    // Onboarding
+    function openOnboarding() {
+      obStep = 1;
+      renderOnboarding();
+      document.getElementById('onboardingModal').classList.add('open');
+    }
+
+    function renderOnboarding() {
+      const t = tr();
+      ['dot1', 'dot2', 'dot3'].forEach((id, i) => {
+        document.getElementById(id).classList.toggle('active', obStep === i + 1);
+      });
+      const holdBtn = document.getElementById('obHoldBtn');
+      const nextBtn = document.getElementById('obNextBtn');
+      const skipBtn = document.getElementById('obSkipBtn');
+
+      if (obStep === 1) {
+        document.getElementById('obTitle').textContent = t.ob1Title;
+        document.getElementById('obBody').textContent = t.ob1Body;
+        holdBtn.style.display = 'none';
+        skipBtn.textContent = t.skip;
+        nextBtn.textContent = t.next;
+      } else if (obStep === 2) {
+        document.getElementById('obTitle').textContent = t.ob2Title;
+        document.getElementById('obBody').textContent = t.ob2Body;
+        holdBtn.style.display = 'none';
+        skipBtn.textContent = t.skip;
+        nextBtn.textContent = t.next;
+      } else {
+        document.getElementById('obTitle').textContent = t.ob3Title;
+        document.getElementById('obBody').textContent = t.ob3Body;
+        holdBtn.style.display = 'block';
+        holdBtn.textContent = t.holdBtn;
+        skipBtn.textContent = t.skip;
+        nextBtn.textContent = t.startW1;
+      }
+    }
+
+    function startHoldTest() {
+      initAudio();
+      holdSec = 0;
+      const btn = document.getElementById('obHoldBtn');
+      btn.classList.add('holding');
+      playCue('squeeze');
+      vibrate(400);
+      clearInterval(holdTimer);
+      holdTimer = setInterval(() => {
+        holdSec++;
+        btn.textContent = `${holdSec}s / 5s`;
+        if (holdSec >= 5) {
+          clearInterval(holdTimer);
+          btn.classList.remove('holding');
+          btn.textContent = tr().holdDone;
+          playCue('complete');
+          vibrate([120, 80, 120]);
+        } else {
+          playCue('tick-squeeze');
+        }
+      }, 1000);
+    }
+
+    function stopHoldTest() {
+      clearInterval(holdTimer);
+      const btn = document.getElementById('obHoldBtn');
+      btn.classList.remove('holding');
+      if (holdSec < 5) btn.textContent = tr().holdBtn;
+    }
+
+    function finishOnboarding() {
+      stopHoldTest();
+      state.onboardingDone = true;
+      saveState();
+      document.getElementById('onboardingModal').classList.remove('open');
+      currentWeekIdx = 0;
+      renderUI();
+      resetCircle();
+    }
+
+    // Ad Modal
+    function openAdModal(idx) {
+      pendingAdWeekIdx = idx;
+      const w = WEEKS[idx];
+      const t = tr();
+      document.getElementById('adTitle').textContent = t.adTitle(w.week);
+      document.getElementById('adDesc').textContent = t.adDesc(w.week);
+      document.getElementById('adWatchBtn').disabled = false;
+      document.getElementById('adWatchBtn').textContent = t.watchAd;
+      document.getElementById('adCloseBtn').textContent = t.cancel;
+      document.getElementById('adModal').classList.add('open');
+    }
+
+    function closeAdModal() {
+      document.getElementById('adWatchBtn').disabled = false;
+      document.getElementById('adWatchBtn').textContent = tr().watchAd;
+      pendingAdWeekIdx = null;
+      document.getElementById('adModal').classList.remove('open');
+    }
+
+    // Badges Modal
+    function openBadgeModal() {
+      const t = tr();
+      document.getElementById('badgeModalTitle').textContent = t.badgeModalTitle;
+      document.getElementById('badgeCloseBtn').textContent = t.close;
+      const grid = document.getElementById('badgeGrid');
+      grid.innerHTML = '';
+      BADGES.forEach(b => {
+        const earned = state.badges.includes(b.id);
+        const card = document.createElement('div');
+        card.className = `badge-card ${earned ? 'earned' : ''}`;
+        card.innerHTML = `
+          <div class="b-icon">${b.icon}</div>
+          <div class="b-name">${state.lang === 'zh-TW' ? b.zhName : b.enName}</div>
+          <div class="b-desc">${state.lang === 'zh-TW' ? b.zhDesc : b.enDesc}</div>
+        `;
+        grid.appendChild(card);
+      });
+      document.getElementById('badgeModal').classList.add('open');
+    }
+
+    // Events
+    document.getElementById('langBtn').onclick = () => {
+      state.lang = state.lang === 'zh-TW' ? 'en' : 'zh-TW';
+      saveState();
+      renderUI();
+      if (!running) resetCircle();
+    };
+    document.getElementById('helpBtn').onclick = openOnboarding;
+    document.getElementById('obSkipBtn').onclick = finishOnboarding;
+    document.getElementById('obNextBtn').onclick = () => {
+      if (obStep < 3) { obStep++; renderOnboarding(); }
+      else finishOnboarding();
+    };
+    const obHoldBtn = document.getElementById('obHoldBtn');
+    obHoldBtn.addEventListener('pointerdown', startHoldTest);
+    obHoldBtn.addEventListener('pointerup', stopHoldTest);
+    obHoldBtn.addEventListener('pointerleave', stopHoldTest);
+    obHoldBtn.addEventListener('pointercancel', stopHoldTest);
+
+    document.getElementById('startBtn').onclick = () => (running ? stopTraining(false) : startTraining());
+    document.getElementById('resetBtn').onclick = () => stopTraining(false);
+    document.getElementById('skipBtn').onclick = () => {
+      if (!running || steps[stepIdx]?.kind !== 'rest') return;
+      clearInterval(tickTimer);
+      stepIdx++;
+      runStep();
+    };
+    document.getElementById('soundBtn').onclick = () => {
+      state.sound = !state.sound; saveState(); renderUI();
+      if (state.sound) { initAudio(); playCue('start'); }
+    };
+    document.getElementById('vibBtn').onclick = () => {
+      state.vibrate = !state.vibrate; saveState(); renderUI();
+      if (state.vibrate) vibrate(120);
+    };
+    document.getElementById('pocketBtn').onclick = () => document.getElementById('pocketOverlay').classList.add('active');
+    document.getElementById('pocketOverlay').onclick = () => document.getElementById('pocketOverlay').classList.remove('active');
+
+    document.getElementById('adCloseBtn').onclick = closeAdModal;
+    document.getElementById('adWatchBtn').onclick = () => {
+      if (pendingAdWeekIdx === null) return;
+      const idx = pendingAdWeekIdx;
+      const weekNum = WEEKS[idx].week;
+      triggerRewardedAd(() => {
+        state.unlockedExpiry[weekNum] = Date.now() + SEVEN_DAYS_MS;
+        saveState();
+        currentWeekIdx = idx;
+        closeAdModal();
+        renderUI();
+        resetCircle();
+        showToast(tr().unlockedToast(weekNum));
+      });
+    };
+
+    document.getElementById('badgesBtn').onclick = openBadgeModal;
+    document.getElementById('badgeCloseBtn').onclick = () => document.getElementById('badgeModal').classList.remove('open');
+    document.getElementById('celOkBtn').onclick = () => document.getElementById('celebrateModal').classList.remove('open');
+
+    // Boot
+    purgeExpiredUnlocks();
+    renderUI();
+    resetCircle();
+    if (!state.onboardingDone) openOnboarding();
+  </script>
+</body>
+</html>
