@@ -255,25 +255,25 @@
     }
 
     .circle-wrap {
-      width: 196px;
-      height: 196px;
+      width: 232px;
+      height: 232px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
     .rhythm-circle {
-      width: 122px;
-      height: 122px;
+      width: 142px;
+      height: 142px;
       border-radius: 50%;
       background: var(--card-deep);
-      border: 4px solid #475569;
+      border: 4.5px solid #475569;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 8px;
+      padding: 10px;
       transform: scale(1);
       transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1), background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
     }
@@ -281,48 +281,73 @@
     .rhythm-circle.ready {
       border-color: var(--gold);
       background: rgba(245, 158, 11, 0.2);
-      box-shadow: 0 0 24px rgba(245, 158, 11, 0.35);
+      box-shadow: 0 0 26px rgba(245, 158, 11, 0.35);
+      transform: scale(1.08);
+    }
+    .rhythm-circle.elev-notice {
+      width: 180px;
+      height: 180px;
+      border-color: var(--gold);
+      background: radial-gradient(circle at 30% 30%, rgba(245, 158, 11, 0.34), #1E293B);
+      box-shadow: 0 0 34px rgba(245, 158, 11, 0.38);
       transform: scale(1.06);
+      padding: 12px;
     }
     .rhythm-circle.squeeze {
       border-color: var(--squeeze);
       background: radial-gradient(circle at 30% 30%, #10B981, #047857);
-      box-shadow: 0 0 38px rgba(16, 185, 129, 0.45);
-      transform: scale(1.36);
+      box-shadow: 0 0 42px rgba(16, 185, 129, 0.45);
+      transform: scale(1.42);
     }
     .rhythm-circle.relax {
       border-color: var(--relax);
       background: radial-gradient(circle at 30% 30%, #38BDF8, #0369A1);
-      box-shadow: 0 0 30px rgba(56, 189, 248, 0.38);
-      transform: scale(0.88);
+      box-shadow: 0 0 32px rgba(56, 189, 248, 0.38);
+      transform: scale(0.92);
     }
     .rhythm-circle.rest {
       border-color: var(--muted);
       background: #172554;
-      transform: scale(1);
+      transform: scale(1.04);
     }
     .rhythm-circle.elev-1 {
       border-color: var(--gold);
       background: radial-gradient(circle at 30% 30%, rgba(245, 158, 11, 0.65), #78350F);
-      box-shadow: 0 0 22px rgba(245, 158, 11, 0.32);
-      transform: scale(1.12);
+      box-shadow: 0 0 24px rgba(245, 158, 11, 0.32);
+      transform: scale(1.16);
     }
     .rhythm-circle.elev-2 {
       border-color: var(--gold);
       background: radial-gradient(circle at 30% 30%, rgba(245, 158, 11, 0.85), #92400E);
-      box-shadow: 0 0 32px rgba(245, 158, 11, 0.48);
-      transform: scale(1.28);
+      box-shadow: 0 0 34px rgba(245, 158, 11, 0.48);
+      transform: scale(1.32);
     }
     .rhythm-circle.elev-3 {
       border-color: var(--squeeze);
       background: radial-gradient(circle at 30% 30%, #10B981, #B45309);
-      box-shadow: 0 0 44px rgba(245, 158, 11, 0.62);
-      transform: scale(1.44);
+      box-shadow: 0 0 48px rgba(245, 158, 11, 0.62);
+      transform: scale(1.48);
     }
 
-    .phase-lbl { font-size: 0.84rem; font-weight: 800; }
-    .num-lbl { font-size: 2.15rem; font-weight: 900; line-height: 1.05; font-variant-numeric: tabular-nums; }
-    .sub-lbl { font-size: 0.66rem; color: rgba(255, 255, 255, 0.9); margin-top: 2px; }
+    .phase-lbl { font-size: 0.9rem; font-weight: 800; }
+    .num-lbl { font-size: 2.35rem; font-weight: 900; line-height: 1.05; font-variant-numeric: tabular-nums; }
+    .sub-lbl { font-size: 0.7rem; color: rgba(255, 255, 255, 0.92); margin-top: 2px; line-height: 1.3; }
+
+    .elev-banner {
+      display: none;
+      width: 100%;
+      max-width: 340px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      border-radius: 10px;
+      padding: 6px 10px;
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #FEF3C7;
+      line-height: 1.35;
+    }
+    .elev-banner.show { display: block; }
 
     .elevator-bar {
       width: 100%;
@@ -529,10 +554,13 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
+      padding: 24px;
+      text-align: center;
     }
     .pocket-screen.active { display: flex; }
-    .pocket-screen .p-phase { font-size: 1.25rem; color: rgba(255, 255, 255, 0.22); }
-    .pocket-screen .p-num { font-size: 3rem; font-weight: 800; color: rgba(255, 255, 255, 0.16); }
+    .pocket-screen .p-phase { font-size: 1.25rem; color: rgba(255, 255, 255, 0.28); }
+    .pocket-screen .p-num { font-size: 3rem; font-weight: 800; color: rgba(255, 255, 255, 0.2); }
+    .pocket-screen .p-sub { font-size: 0.9rem; color: rgba(255, 255, 255, 0.18); max-width: 300px; }
     .pocket-screen .p-tip { font-size: 0.8rem; color: rgba(255, 255, 255, 0.14); margin-top: 20px; }
 
     .toast {
@@ -574,8 +602,8 @@
           <strong id="streakVal">🔥 0d</strong>
         </div>
         <div class="dash-metric">
-          <small id="lblToday">Today (0/5)</small>
-          <strong id="todayVal">0 / 5</strong>
+          <small id="lblToday">Today (0/10)</small>
+          <strong id="todayVal">0 / 10</strong>
         </div>
         <button class="badge-btn" id="badgesBtn">🏅 <span id="badgeCount">0/5</span></button>
       </div>
@@ -590,6 +618,8 @@
     </div>
 
     <main class="stage">
+      <div class="elev-banner" id="elevBanner"></div>
+
       <div class="circle-wrap">
         <div class="rhythm-circle" id="circle">
           <div class="phase-lbl" id="phaseLbl">Ready</div>
@@ -604,7 +634,7 @@
         <div class="floor-pill" id="floor3">3F 100%</div>
       </div>
 
-      <button class="skip-btn" id="skipBtn">Skip 15s Rest →</button>
+      <button class="skip-btn" id="skipBtn">Skip 10s Rest →</button>
     </main>
 
     <section class="controls">
@@ -642,11 +672,11 @@
     </div>
   </div>
 
-  <!-- Ad Unlock Modal (1 week per unlock, 1 unlock per day) -->
+  <!-- Ad Unlock Modal (1 week per day, resets at midnight) -->
   <div class="modal-backdrop" id="adModal">
     <div class="modal-box">
       <h2 id="adTitle">Unlock Week 2</h2>
-      <p id="adDesc">Watch a short ad to unlock this week (1 unlock per day).</p>
+      <p id="adDesc">Watch 1 ad to unlock this week for today (resets at 00:00).</p>
       <button class="btn-blue" id="adWatchBtn">Watch Ad</button>
       <button class="btn-ghost" id="adCloseBtn">Cancel</button>
     </div>
@@ -675,6 +705,7 @@
   <div class="pocket-screen" id="pocketOverlay">
     <div class="p-phase" id="pPhase">Pocket Mode</div>
     <div class="p-num" id="pNum">--</div>
+    <div class="p-sub" id="pSub"></div>
     <div class="p-tip" id="pTip">Tap anywhere to wake</div>
   </div>
 
@@ -700,9 +731,16 @@
       }
     });
 
-    // 2. 激勵式影片廣告（每天 1 次、每次解鎖 1 週）
+    // 2. 激勵式影片廣告（每天 1 次、當日有效，過凌晨 12:00 恢復上鎖）
     async function triggerRewardedAd(onSuccess) {
       const AdMob = window.Capacitor?.Plugins?.AdMob;
+      let rewardGranted = false;
+      const grantOnce = () => {
+        if (rewardGranted) return;
+        rewardGranted = true;
+        if (typeof onSuccess === 'function') onSuccess();
+      };
+
       if (!AdMob) {
         const btn = document.getElementById('adWatchBtn');
         btn.disabled = true;
@@ -710,7 +748,7 @@
         setTimeout(() => {
           btn.disabled = false;
           btn.textContent = tr().watchAd;
-          if (typeof onSuccess === 'function') onSuccess();
+          grantOnce();
         }, 2000);
         return;
       }
@@ -723,7 +761,7 @@
         const rewardListener = await AdMob.addListener('onRewardedVideoAdReward', () => {
           btn.disabled = false;
           btn.textContent = tr().watchAd;
-          if (typeof onSuccess === 'function') onSuccess();
+          grantOnce();
           rewardListener.remove();
         });
 
@@ -755,10 +793,12 @@
       }
     }
 
-    const DAILY_LIMIT = 5;
-    const REST_SEC = 15;
-    const STORAGE_KEY = 'kegel_12w_pro_v5';
-    const LEGACY_KEYS = ['kegel_12w_pro_v4', 'kegel_12w_pro_v3', 'kegel_12w_pro_v2', 'kegel_12w_pro_v1'];
+    const DAILY_LIMIT = 10;
+    const REST_SEC = 10;
+    const ELEV_NOTICE_SEC = 5;
+    const ELEV_FLOOR_SEC = 5;
+    const STORAGE_KEY = 'kegel_12w_pro_v11';
+    const LEGACY_KEYS = ['kegel_12w_pro_v10', 'kegel_12w_pro_v9', 'kegel_12w_pro_v8', 'kegel_12w_pro_v7', 'kegel_12w_pro_v6', 'kegel_12w_pro_v5', 'kegel_12w_pro_v4', 'kegel_12w_pro_v3', 'kegel_12w_pro_v2', 'kegel_12w_pro_v1'];
 
     const BADGES = [
       { id: 'first_step', icon: '🌱', enName: 'First Step', zhName: '初試啼聲', enDesc: 'Complete 1st session', zhDesc: '完成第 1 回訓練' },
@@ -791,11 +831,11 @@
         days: ['M', 'T', 'W', 'T', 'F', 'S', 'S'],
         free: 'FREE',
         adTag: 'LOCKED',
-        openTag: 'OPEN',
+        openTag: 'TODAY',
         statusFree: 'FREE',
-        statusUnlocked: 'Unlocked',
-        statusLocked: 'Locked · 1 unlock/day',
-        statusQuotaUsed: 'Daily unlock used · Come back tomorrow',
+        statusUnlocked: 'Unlocked Today',
+        statusLocked: 'Locked · Resets at 00:00',
+        statusQuotaUsed: 'Daily unlock used · Resets at 00:00',
         normal: 'Progressive',
         deload: 'Deload',
         grad: 'Graduation',
@@ -804,16 +844,19 @@
         tapStart: 'Tap Start',
         prep: 'Get Ready',
         prepSub: 'Breathe naturally',
+        elevNoticeTitle: 'Elevator Notice',
+        elevNoticeSub: 'Starting in 5s',
+        elevNoticeBanner: 'Stage 1: 30% · Stage 2: 60% · Stage 3: 100% power (5s each)',
         squeeze: 'Squeeze',
         relax: 'Relax',
         rest: 'Rest',
         restSub: 'Slow → Fast',
         elevTitle: 'Elevator',
         f1: '1F 30%', f2: '2F 60%', f3: '3F 100%',
-        skipRest: 'Skip 15s Rest →',
+        skipRest: 'Skip 10s Rest →',
         start: 'Start Session',
         stop: 'Stop Session',
-        capBtn: 'Daily Limit (5/5)',
+        capBtn: 'Daily Limit (10/10)',
         reset: 'Reset',
         soundOn: '🔊 Sound: ON', soundOff: '🔇 Sound: OFF',
         vibOn: '📳 Vib: ON', vibOff: '📴 Vib: OFF',
@@ -829,9 +872,9 @@
         holdBtn: 'Hold 5s Squeeze Test',
         holdDone: '✓ Rhythm confirmed!',
         skip: 'Skip', next: 'Next', startW1: 'Start Week 1',
-        adTitle: (w) => `Unlock Week ${w} (1/Day)`,
-        adDesc: (w) => `Watch 1 ad to unlock Week ${w} only. Limit: 1 week unlock per day.`,
-        adQuotaUsedDesc: (w) => `You already used today's 1 unlock. Come back tomorrow to unlock Week ${w}.`,
+        adTitle: (w) => `Unlock Week ${w} (Today Only)`,
+        adDesc: (w) => `Watch 1 ad to unlock Week ${w} for today. Relocks at 00:00.`,
+        adQuotaUsedDesc: (w) => `You already used today's 1 unlock. Relocks at 00:00 to unlock Week ${w} again.`,
         watchAd: 'Watch Ad',
         simulatingAd: 'Preview unlock (2s)...',
         loadingAd: 'Loading ad...',
@@ -840,8 +883,8 @@
         badgeModalTitle: 'Achievements', close: 'Close',
         celTitle: 'Achievement Unlocked!', celOk: 'Awesome!',
         doneMark: 'DONE',
-        capToast: 'Daily cap reached (5/5).',
-        unlockedToast: (w) => `Week ${w} unlocked! (1 unlock/day used)`
+        capToast: 'Daily cap reached (10/10).',
+        unlockedToast: (w) => `Week ${w} unlocked for today (relocks at 00:00)`
       },
       'zh-TW': {
         title: '12週節拍凱格爾訓練',
@@ -849,12 +892,12 @@
         streak: '連續打卡',
         days: ['一', '二', '三', '四', '五', '六', '日'],
         free: '免費',
-        adTag: '未解鎖',
-        openTag: '已解鎖',
+        adTag: '已上鎖',
+        openTag: '今日已解',
         statusFree: '永久免費',
-        statusUnlocked: '已解鎖',
-        statusLocked: '未解鎖 · 每天可解鎖 1 週',
-        statusQuotaUsed: '今日解鎖額度已用完 · 明日再解鎖',
+        statusUnlocked: '今日已解鎖',
+        statusLocked: '已上鎖 · 00:00 重置',
+        statusQuotaUsed: '今日解鎖已用完 · 00:00 重置',
         normal: '漸進週',
         deload: '恢復週',
         grad: '畢業週',
@@ -863,16 +906,19 @@
         tapStart: '點擊開始',
         prep: '準備開始',
         prepSub: '自然呼吸勿憋氣',
+        elevNoticeTitle: '電梯三段告示',
+        elevNoticeSub: '倒數 5 秒後開始',
+        elevNoticeBanner: '第一段 30% 力道 · 第二段 60% 力道 · 第三段 100% 力道（每段 5 秒）',
         squeeze: '緊縮',
         relax: '放鬆',
         rest: '中場休息',
         restSub: '慢肌 → 快肌',
         elevTitle: '電梯三段',
         f1: '1樓 30%', f2: '2樓 60%', f3: '3樓 100%',
-        skipRest: '跳過 15 秒休息 →',
+        skipRest: '跳過 10 秒休息 →',
         start: '開始訓練',
         stop: '停止訓練',
-        capBtn: '今日已達上限 (5/5)',
+        capBtn: '今日已達上限 (10/10)',
         reset: '重置',
         soundOn: '🔊 音效：開', soundOff: '🔇 音效：關',
         vibOn: '📳 震動：開', vibOff: '📴 震動：關',
@@ -888,9 +934,9 @@
         holdBtn: '按住體驗 5 秒緊縮',
         holdDone: '✓ 已確認節奏！',
         skip: '略過', next: '下一步', startW1: '開始第 1 週訓練',
-        adTitle: (w) => `解鎖第 ${w} 週（每天 1 次）`,
-        adDesc: (w) => `觀看 1 次廣告只會解鎖第 ${w} 週；每天限解鎖 1 週。`,
-        adQuotaUsedDesc: (w) => `你今天已經解鎖過 1 週了，請明天再解鎖第 ${w} 週。`,
+        adTitle: (w) => `解鎖第 ${w} 週（僅限今日）`,
+        adDesc: (w) => `觀看 1 次廣告可解鎖第 ${w} 週（僅限今天），過凌晨 12:00 會恢復上鎖。`,
+        adQuotaUsedDesc: (w) => `你今天已經使用過 1 次解鎖額度，過凌晨 12:00 恢復上鎖後可再看廣告解鎖第 ${w} 週。`,
         watchAd: '看廣告解鎖',
         simulatingAd: '瀏覽器預覽解鎖中（2秒）...',
         loadingAd: '廣告載入中...',
@@ -899,8 +945,8 @@
         badgeModalTitle: '成就勳章牆', close: '關閉',
         celTitle: '解鎖新勳章！', celOk: '太棒了！',
         doneMark: '完成',
-        capToast: '今日已完成 5 回，防過度訓練安全鎖已啟動。',
-        unlockedToast: (w) => `已解鎖第 ${w} 週（今日解鎖額度已用完）`
+        capToast: '今日已完成 10 回，防過度訓練安全鎖已啟動。',
+        unlockedToast: (w) => `已解鎖第 ${w} 週（僅限今日，00:00 恢復上鎖）`
       }
     };
 
@@ -929,9 +975,9 @@
       dailyDate: todayKey(),
       dailyCount: 0,
       totalSessions: 0,
-      unlockedWeeks: [1],
       adUnlockDate: null,
       adUnlockUsed: false,
+      adUnlockedWeek: null,
       badges: [],
       sound: true,
       vibrate: true
@@ -966,13 +1012,7 @@
       if (state.adUnlockDate !== today) {
         state.adUnlockDate = today;
         state.adUnlockUsed = false;
-        changed = true;
-      }
-      if (!Array.isArray(state.unlockedWeeks)) {
-        state.unlockedWeeks = [1];
-        changed = true;
-      } else if (!state.unlockedWeeks.includes(1)) {
-        state.unlockedWeeks.unshift(1);
+        state.adUnlockedWeek = null;
         changed = true;
       }
       if (changed) saveState();
@@ -987,14 +1027,9 @@
             if (legacy) { raw = legacy; break; }
           }
         }
-        if (!raw) return { ...defaultState, unlockedWeeks: [1] };
+        if (!raw) return { ...defaultState };
         const p = JSON.parse(raw);
-        const merged = {
-          ...defaultState,
-          ...p,
-          unlockedWeeks: Array.isArray(p.unlockedWeeks) ? [...new Set(p.unlockedWeeks)] : [1]
-        };
-        if (!merged.unlockedWeeks.includes(1)) merged.unlockedWeeks.unshift(1);
+        const merged = { ...defaultState, ...p };
         if (merged.dailyDate !== todayKey()) {
           merged.dailyDate = todayKey();
           merged.dailyCount = 0;
@@ -1002,10 +1037,11 @@
         if (merged.adUnlockDate !== todayKey()) {
           merged.adUnlockDate = todayKey();
           merged.adUnlockUsed = false;
+          merged.adUnlockedWeek = null;
         }
         return merged;
       } catch {
-        return { ...defaultState, unlockedWeeks: [1] };
+        return { ...defaultState };
       }
     }
 
@@ -1014,7 +1050,8 @@
     }
 
     function isWeekUnlocked(weekNum) {
-      return weekNum === 1 || state.unlockedWeeks.includes(weekNum);
+      normalizeDailyState();
+      return weekNum === 1 || state.adUnlockedWeek === weekNum;
     }
 
     function canUnlockToday() {
@@ -1084,6 +1121,8 @@
         playToneSegment({ startFreq: 196.0, endFreq: 196.0, offset: 0, dur: 0.14, type: 'sine', vol: 0.34, filterFreq: 900 });
       } else if (cue === 'tick-rest') {
         playToneSegment({ startFreq: 523.25, endFreq: 523.25, offset: 0, dur: 0.06, type: 'sine', vol: 0.1, filterFreq: 1600 });
+      } else if (cue === 'tick-elev-notice') {
+        playToneSegment({ startFreq: 659.25, endFreq: 659.25, offset: 0, dur: 0.08, type: 'triangle', vol: 0.18, filterFreq: 2800 });
       } else if (cue === 'tick-elev-1') {
         playToneSegment({ startFreq: 587.33, endFreq: 587.33, offset: 0, dur: 0.07, type: 'triangle', vol: 0.13, filterFreq: 2400 });
       } else if (cue === 'tick-elev-2') {
@@ -1094,6 +1133,9 @@
         playToneSegment({ startFreq: 480, endFreq: 480, offset: 0,    dur: 0.08, type: 'square', vol: 0.14, filterFreq: 1800 });
         playToneSegment({ startFreq: 480, endFreq: 480, offset: 0.11, dur: 0.08, type: 'square', vol: 0.14, filterFreq: 1800 });
         playToneSegment({ startFreq: 640, endFreq: 720, offset: 0.22, dur: 0.16, type: 'triangle', vol: 0.22, filterFreq: 2600 });
+      } else if (cue === 'elev-notice') {
+        playToneSegment({ startFreq: 523.25, endFreq: 523.25, offset: 0,    dur: 0.1, type: 'triangle', vol: 0.22, filterFreq: 2600 });
+        playToneSegment({ startFreq: 659.25, endFreq: 783.99, offset: 0.13, dur: 0.16, type: 'triangle', vol: 0.24, filterFreq: 3200 });
       } else if (cue === 'squeeze') {
         playToneSegment({ startFreq: 520, endFreq: 1180, offset: 0,    dur: 0.22, type: 'sawtooth', vol: 0.18, filterFreq: 1200, filterEnd: 4600 });
         playToneSegment({ startFreq: 1046.5, endFreq: 1174.66, offset: 0.16, dur: 0.16, type: 'triangle', vol: 0.24, filterFreq: 4200 });
@@ -1187,10 +1229,11 @@
         list.push({ kind: 'relax',   group: 'fast', rep: i, total: w.fast.reps, sec: w.fast.rx });
       }
       if (w.elevator) {
+        list.push({ kind: 'elev-notice', group: 'elev', rep: 0, total: 3, sec: ELEV_NOTICE_SEC });
         for (let i = 1; i <= 3; i++) {
-          list.push({ kind: 'elev-1', group: 'elev', rep: i, total: 3, sec: 2 });
-          list.push({ kind: 'elev-2', group: 'elev', rep: i, total: 3, sec: 2 });
-          list.push({ kind: 'elev-3', group: 'elev', rep: i, total: 3, sec: 2 });
+          list.push({ kind: 'elev-1', group: 'elev', rep: i, total: 3, sec: ELEV_FLOOR_SEC });
+          list.push({ kind: 'elev-2', group: 'elev', rep: i, total: 3, sec: ELEV_FLOOR_SEC });
+          list.push({ kind: 'elev-3', group: 'elev', rep: i, total: 3, sec: ELEV_FLOOR_SEC });
           list.push({ kind: 'relax',  group: 'elev', rep: i, total: 3, sec: 4 });
         }
       }
@@ -1306,7 +1349,7 @@
       document.getElementById('vibBtn').textContent = state.vibrate ? t.vibOn : t.vibOff;
     }
 
-    function setCircle(cls, phase, num, sub, elevFloor = 0) {
+    function setCircle(cls, phase, num, sub, elevFloor = 0, bannerText = '') {
       const c = document.getElementById('circle');
       c.className = `rhythm-circle ${cls}`;
       document.getElementById('phaseLbl').textContent = phase;
@@ -1314,7 +1357,12 @@
       document.getElementById('subLbl').textContent = sub;
       document.getElementById('pPhase').textContent = phase;
       document.getElementById('pNum').textContent = num;
+      document.getElementById('pSub').textContent = bannerText || sub;
       document.getElementById('skipBtn').classList.toggle('show', running && cls === 'rest');
+
+      const banner = document.getElementById('elevBanner');
+      banner.textContent = bannerText;
+      banner.classList.toggle('show', running && Boolean(bannerText));
 
       const bar = document.getElementById('elevatorBar');
       bar.classList.toggle('show', running && elevFloor > 0);
@@ -1325,7 +1373,7 @@
 
     function resetCircle() {
       const w = WEEKS[currentWeekIdx];
-      setCircle('', `W${w.week}`, 'GO', tr().tapStart, 0);
+      setCircle('', `W${w.week}`, 'GO', tr().tapStart, 0, '');
     }
 
     function startTraining() {
@@ -1344,14 +1392,14 @@
 
       const t = tr();
       let prep = 3;
-      setCircle('ready', t.prep, prep, t.prepSub, 0);
+      setCircle('ready', t.prep, prep, t.prepSub, 0, '');
       playCue('start');
 
       clearInterval(tickTimer);
       tickTimer = setInterval(() => {
         prep--;
         if (prep > 0) {
-          setCircle('ready', t.prep, prep, t.prepSub, 0);
+          setCircle('ready', t.prep, prep, t.prepSub, 0, '');
           playCue('start');
         } else {
           clearInterval(tickTimer);
@@ -1372,28 +1420,32 @@
       const s = steps[stepIdx];
       stepRemain = s.sec;
 
-      if (s.kind === 'squeeze') {
-        setCircle('squeeze', t.squeeze, formatNum(stepRemain), `${s.rep}/${s.total}`, 0);
+      if (s.kind === 'elev-notice') {
+        setCircle('elev-notice', t.elevNoticeTitle, formatNum(stepRemain), t.elevNoticeSub, 0, t.elevNoticeBanner);
+        playCue('elev-notice');
+        vibrate([120, 80, 120]);
+      } else if (s.kind === 'squeeze') {
+        setCircle('squeeze', t.squeeze, formatNum(stepRemain), `${s.rep}/${s.total}`, 0, '');
         playCue('squeeze');
         vibrate(400);
       } else if (s.kind === 'relax') {
-        setCircle('relax', t.relax, formatNum(stepRemain), `${s.rep}/${s.total}`, 0);
+        setCircle('relax', t.relax, formatNum(stepRemain), `${s.rep}/${s.total}`, 0, '');
         playCue('relax');
         setTimeout(() => { if (running && steps[stepIdx]?.kind === 'relax') playCue('tick-relax'); }, 460);
         vibrate([150, 100, 150]);
       } else if (s.kind === 'rest') {
-        setCircle('rest', t.rest, stepRemain, t.restSub, 0);
+        setCircle('rest', t.rest, stepRemain, t.restSub, 0, '');
         playCue('rest');
       } else if (s.kind === 'elev-1') {
-        setCircle('elev-1', `${t.elevTitle} 1F`, stepRemain, `${s.rep}/3 · 30%`, 1);
+        setCircle('elev-1', `${t.elevTitle} 1F`, stepRemain, `${s.rep}/3 · 30%`, 1, '');
         playCue('elev-1');
         vibrate(120);
       } else if (s.kind === 'elev-2') {
-        setCircle('elev-2', `${t.elevTitle} 2F`, stepRemain, `${s.rep}/3 · 60%`, 2);
+        setCircle('elev-2', `${t.elevTitle} 2F`, stepRemain, `${s.rep}/3 · 60%`, 2, '');
         playCue('elev-2');
         vibrate(180);
       } else if (s.kind === 'elev-3') {
-        setCircle('elev-3', `${t.elevTitle} 3F`, stepRemain, `${s.rep}/3 · 100%`, 3);
+        setCircle('elev-3', `${t.elevTitle} 3F`, stepRemain, `${s.rep}/3 · 100%`, 3, '');
         playCue('elev-3');
         vibrate(260);
       }
@@ -1406,14 +1458,16 @@
         stepRemain = Math.max(0, Number((stepRemain - delta).toFixed(1)));
         if (stepRemain > 0) {
           playCountdownTick(s.kind, stepRemain);
-          if (s.kind.startsWith('elev-')) {
+          if (s.kind === 'elev-notice') {
+            setCircle('elev-notice', t.elevNoticeTitle, formatNum(stepRemain), t.elevNoticeSub, 0, t.elevNoticeBanner);
+          } else if (s.kind.startsWith('elev-')) {
             const fl = Number(s.kind.split('-')[1]);
             const pct = fl === 1 ? '30%' : (fl === 2 ? '60%' : '100%');
-            setCircle(s.kind, `${t.elevTitle} ${fl}F`, formatNum(stepRemain), `${s.rep}/3 · ${pct}`, fl);
+            setCircle(s.kind, `${t.elevTitle} ${fl}F`, formatNum(stepRemain), `${s.rep}/3 · ${pct}`, fl, '');
           } else {
             const lbl = s.kind === 'squeeze' ? t.squeeze : (s.kind === 'relax' ? t.relax : t.rest);
             const sub = s.kind === 'rest' ? t.restSub : `${s.rep}/${s.total}`;
-            setCircle(s.kind, lbl, formatNum(stepRemain), sub, 0);
+            setCircle(s.kind, lbl, formatNum(stepRemain), sub, 0, '');
           }
         } else {
           clearInterval(tickTimer);
@@ -1430,6 +1484,7 @@
       releaseWakeLock();
       document.getElementById('skipBtn').classList.remove('show');
       document.getElementById('elevatorBar').classList.remove('show');
+      document.getElementById('elevBanner').classList.remove('show');
       if (!completed) {
         vibrate(0);
         renderUI();
@@ -1469,7 +1524,7 @@
       renderUI();
 
       const t = tr();
-      setCircle('squeeze', t.doneMark, '✓', `${state.dailyCount}/${DAILY_LIMIT}`, 0);
+      setCircle('squeeze', t.doneMark, '✓', `${state.dailyCount}/${DAILY_LIMIT}`, 0, '');
       playCue('complete');
       vibrate([150, 80, 150, 80, 260]);
 
@@ -1650,9 +1705,8 @@
       const weekNum = WEEKS[idx].week;
       triggerRewardedAd(() => {
         normalizeDailyState();
-        if (!state.unlockedWeeks.includes(weekNum)) {
-          state.unlockedWeeks.push(weekNum);
-        }
+        if (!canUnlockToday()) return;
+        state.adUnlockedWeek = weekNum;
         state.adUnlockDate = todayKey();
         state.adUnlockUsed = true;
         saveState();
