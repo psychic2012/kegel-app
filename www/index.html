@@ -47,7 +47,7 @@
       padding: calc(10px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       overflow: hidden;
     }
 
@@ -104,35 +104,51 @@
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 9px 11px;
+      padding: 8px 10px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
     }
 
     .dash-top {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
       align-items: center;
     }
 
     .dash-metric {
       background: var(--card-deep);
       border-radius: 10px;
-      padding: 6px 8px;
+      padding: 6px 6px;
       text-align: center;
     }
 
     .dash-metric small {
       display: block;
-      font-size: 0.64rem;
+      font-size: 0.6rem;
       color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .dash-metric strong {
-      font-size: 0.92rem;
+      font-size: 0.86rem;
       font-weight: 800;
+    }
+
+    .log-btn {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(99, 102, 241, 0.16));
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      color: #E0F2FE;
+      border-radius: 10px;
+      padding: 7px 4px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.08s ease;
+      white-space: nowrap;
     }
 
     .badge-btn {
@@ -140,14 +156,15 @@
       border: 1px solid rgba(245, 158, 11, 0.5);
       color: #FDE68A;
       border-radius: 10px;
-      padding: 7px 6px;
-      font-size: 0.74rem;
+      padding: 7px 4px;
+      font-size: 0.7rem;
       font-weight: 800;
       cursor: pointer;
       transition: transform 0.08s ease;
+      white-space: nowrap;
     }
 
-    .badge-btn:active { transform: scale(0.95); }
+    .log-btn:active, .badge-btn:active { transform: scale(0.95); }
 
     .week-dots {
       display: grid;
@@ -238,6 +255,39 @@
       font-size: 0.67rem;
     }
 
+    /* Weekly Formula Detail Bar */
+    .plan-detail {
+      background: var(--card-deep);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 6px 9px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4px 8px;
+      font-size: 0.67rem;
+      line-height: 1.35;
+    }
+
+    .plan-detail .item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: #E2E8F0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .plan-detail .item.full {
+      grid-column: 1 / -1;
+      color: #FDE68A;
+      font-weight: 700;
+    }
+
+    .dot-slow { color: var(--squeeze); font-weight: 900; }
+    .dot-fast { color: var(--relax); font-weight: 900; }
+    .dot-rest { color: var(--muted); font-weight: 900; }
+
     /* Stage */
     .stage {
       flex: 1;
@@ -245,26 +295,26 @@
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: 16px;
-      padding: 10px;
+      padding: 8px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
       position: relative;
     }
 
     .circle-wrap {
-      width: 232px;
-      height: 232px;
+      width: 224px;
+      height: 224px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
     .rhythm-circle {
-      width: 142px;
-      height: 142px;
+      width: 138px;
+      height: 138px;
       border-radius: 50%;
       background: var(--card-deep);
       border: 4.5px solid #475569;
@@ -285,8 +335,8 @@
       transform: scale(1.08);
     }
     .rhythm-circle.elev-notice {
-      width: 180px;
-      height: 180px;
+      width: 176px;
+      height: 176px;
       border-color: var(--gold);
       background: radial-gradient(circle at 30% 30%, rgba(245, 158, 11, 0.34), #1E293B);
       box-shadow: 0 0 34px rgba(245, 158, 11, 0.38);
@@ -330,7 +380,7 @@
     }
 
     .phase-lbl { font-size: 0.9rem; font-weight: 800; }
-    .num-lbl { font-size: 2.35rem; font-weight: 900; line-height: 1.05; font-variant-numeric: tabular-nums; }
+    .num-lbl { font-size: 2.3rem; font-weight: 900; line-height: 1.05; font-variant-numeric: tabular-nums; }
     .sub-lbl { font-size: 0.7rem; color: rgba(255, 255, 255, 0.92); margin-top: 2px; line-height: 1.3; }
 
     .elev-banner {
@@ -340,9 +390,9 @@
       background: rgba(245, 158, 11, 0.14);
       border: 1px solid rgba(245, 158, 11, 0.5);
       border-radius: 10px;
-      padding: 6px 10px;
+      padding: 5px 10px;
       text-align: center;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 800;
       color: #FEF3C7;
       line-height: 1.35;
@@ -448,18 +498,20 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 14px;
       z-index: 9500;
     }
     .modal-backdrop.open { display: flex; }
 
     .modal-box {
       width: 100%;
-      max-width: 400px;
+      max-width: 420px;
+      max-height: 90dvh;
+      overflow-y: auto;
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: 18px;
-      padding: 20px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -467,6 +519,223 @@
 
     .modal-box h2 { font-size: 1.12rem; text-align: center; }
     .modal-box p { font-size: 0.84rem; color: var(--muted); line-height: 1.55; text-align: center; }
+
+    /* Wiki Tabs inside onboardingModal */
+    .wiki-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--card-deep);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+    }
+
+    .wiki-tab {
+      background: transparent;
+      border: 1.5px solid transparent;
+      border-radius: 9px;
+      padding: 7px 4px;
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .wiki-tab.active-guide {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: var(--squeeze);
+      color: #A7F3D0;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.22);
+    }
+
+    .wiki-tab.active-benefits {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--relax);
+      color: #BAE6FD;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.22);
+    }
+
+    .wiki-tab.active-safety {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--relax);
+      color: #E0F2FE;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.22);
+    }
+
+    .wiki-scroll {
+      max-height: 55vh;
+      overflow-y: auto;
+      padding-right: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+    }
+
+    .wiki-card {
+      background: var(--card-deep);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: left;
+    }
+
+    .wiki-card strong {
+      font-size: 0.84rem;
+      color: #F8FAFC;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .wiki-card span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Progress Log Modal (inspired by reference image) */
+    .chart-card {
+      background: linear-gradient(180deg, #5B6EE1 0%, #4F46E5 55%, #4338CA 100%);
+      border-radius: 16px;
+      padding: 12px;
+      color: #FFF;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .chart-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .chart-top strong { font-size: 0.92rem; }
+    .chart-tabs { display: flex; gap: 4px; }
+    .chart-tab {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #FFF;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chart-tab.active {
+      background: #FFF;
+      color: #3730A3;
+    }
+    .chart-svg-wrap {
+      width: 100%;
+      height: 138px;
+    }
+    .chart-svg-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .chart-node { cursor: pointer; }
+
+    .calendar-card {
+      background: #F8FAFC;
+      color: #0F172A;
+      border-radius: 16px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .cal-header h3 { font-size: 0.98rem; font-weight: 900; }
+    .cal-header small { font-size: 0.72rem; color: #475569; }
+    .cal-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .cal-nav-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid #CBD5E1;
+      background: #FFF;
+      color: #0F172A;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .cal-month-lbl {
+      font-size: 0.86rem;
+      font-weight: 800;
+      min-width: 58px;
+      text-align: center;
+    }
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #475569;
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+    .cal-cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: #0F172A;
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+    }
+    .cal-cell.empty { cursor: default; }
+    .cal-cell.selected {
+      background: #EEF2FF;
+      color: #3730A3;
+      box-shadow: inset 0 0 0 2px #4F46E5;
+    }
+    .cal-ring {
+      position: absolute;
+      inset: 1px;
+      width: calc(100% - 2px);
+      height: calc(100% - 2px);
+      transform: rotate(-90deg);
+      pointer-events: none;
+    }
+    .cal-detail {
+      background: var(--card-deep);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 9px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .cal-detail strong { color: var(--squeeze); font-size: 0.86rem; }
 
     .stepper-dots { display: flex; justify-content: center; gap: 6px; }
     .stepper-dots span {
@@ -482,8 +751,8 @@
       color: #042219;
       border: none;
       border-radius: 14px;
-      padding: 16px;
-      font-size: 0.96rem;
+      padding: 15px;
+      font-size: 0.94rem;
       font-weight: 900;
       cursor: pointer;
       transition: transform 0.1s ease;
@@ -602,9 +871,10 @@
           <strong id="streakVal">🔥 0d</strong>
         </div>
         <div class="dash-metric">
-          <small id="lblToday">Today (0/10)</small>
-          <strong id="todayVal">0 / 10</strong>
+          <small id="lblToday">Today</small>
+          <strong id="todayVal">0/10</strong>
         </div>
+        <button class="log-btn" id="logBtn">📅 <span id="lblLog">Log</span></button>
         <button class="badge-btn" id="badgesBtn">🏅 <span id="badgeCount">0/5</span></button>
       </div>
       <div class="week-dots" id="weekDots"></div>
@@ -616,6 +886,8 @@
       <span id="planDesc">W1 · Progressive</span>
       <strong id="planBadge">FREE</strong>
     </div>
+
+    <div class="plan-detail" id="planDetail"></div>
 
     <main class="stage">
       <div class="elev-banner" id="elevBanner"></div>
@@ -654,21 +926,83 @@
     </footer>
   </div>
 
-  <!-- 30s Onboarding Modal -->
+  <!-- Progress Log Modal (Trend Line + Calendar Rings) -->
+  <div class="modal-backdrop" id="logModal">
+    <div class="modal-box">
+      <h2 id="logModalTitle">Track Your Progress</h2>
+
+      <div class="chart-card">
+        <div class="chart-top">
+          <strong id="chartHeading">Time / Reps</strong>
+          <div class="chart-tabs">
+            <button class="chart-tab active" id="tabReps">Reps</button>
+            <button class="chart-tab" id="tabTime">Time</button>
+          </div>
+        </div>
+        <div class="chart-svg-wrap" id="chartWrap"></div>
+      </div>
+
+      <div class="calendar-card">
+        <div class="cal-header">
+          <div>
+            <h3 id="calTitle">Calendar</h3>
+            <small id="calSubtitle">2026-12-29</small>
+          </div>
+          <div class="cal-nav">
+            <button class="cal-nav-btn" id="calPrevBtn">←</button>
+            <span class="cal-month-lbl" id="calMonthLbl">12月</span>
+            <button class="cal-nav-btn" id="calNextBtn">→</button>
+          </div>
+        </div>
+        <div class="cal-weekdays" id="calWeekdays"></div>
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+
+      <div class="cal-detail">
+        <span id="calDetailDate">2026-12-29</span>
+        <strong id="calDetailVal">0 / 10 (0m)</strong>
+      </div>
+
+      <button class="btn-ghost" id="logCloseBtn">Close</button>
+    </div>
+  </div>
+
+  <!-- 3-Tab Encyclopedia & Onboarding Modal -->
   <div class="modal-backdrop" id="onboardingModal">
     <div class="modal-box">
-      <div class="stepper-dots">
-        <span id="dot1"></span>
-        <span id="dot2"></span>
-        <span id="dot3"></span>
+      <h2 id="wikiModalTitle">Pelvic Floor Guide</h2>
+
+      <div class="wiki-tabs" role="tablist">
+        <button class="wiki-tab active-guide" id="tabGuide" role="tab">發力教學</button>
+        <button class="wiki-tab" id="tabBenefits" role="tab">鍛鍊好處</button>
+        <button class="wiki-tab" id="tabSafety" role="tab">注意事項</button>
       </div>
-      <h2 id="obTitle">Step 1</h2>
-      <p id="obBody"></p>
-      <button class="hold-btn" id="obHoldBtn" style="display:none;">Hold 5s Squeeze Test</button>
-      <div class="modal-row" id="obNavRow">
-        <button class="btn-ghost" id="obSkipBtn">Skip</button>
-        <button class="btn-blue" id="obNextBtn">Next</button>
+
+      <div class="wiki-scroll" id="wikiScroll">
+        <!-- Tab 1: Guide -->
+        <div id="panelGuide" style="display:flex;flex-direction:column;gap:10px;">
+          <div class="stepper-dots">
+            <span id="dot1"></span>
+            <span id="dot2"></span>
+            <span id="dot3"></span>
+          </div>
+          <h2 id="obTitle">Step 1</h2>
+          <p id="obBody"></p>
+          <button class="hold-btn" id="obHoldBtn" style="display:none;">Hold 5s Squeeze Test</button>
+          <div class="modal-row" id="obNavRow">
+            <button class="btn-ghost" id="obSkipBtn">Skip</button>
+            <button class="btn-blue" id="obNextBtn">Next</button>
+          </div>
+        </div>
+
+        <!-- Tab 2: Benefits -->
+        <div id="panelBenefits" style="display:none;flex-direction:column;gap:8px;"></div>
+
+        <!-- Tab 3: Safety -->
+        <div id="panelSafety" style="display:none;flex-direction:column;gap:8px;"></div>
       </div>
+
+      <button class="btn-ghost" id="wikiCloseBtn">Close</button>
     </div>
   </div>
 
@@ -797,8 +1131,8 @@
     const REST_SEC = 10;
     const ELEV_NOTICE_SEC = 5;
     const ELEV_FLOOR_SEC = 5;
-    const STORAGE_KEY = 'kegel_12w_pro_v11';
-    const LEGACY_KEYS = ['kegel_12w_pro_v10', 'kegel_12w_pro_v9', 'kegel_12w_pro_v8', 'kegel_12w_pro_v7', 'kegel_12w_pro_v6', 'kegel_12w_pro_v5', 'kegel_12w_pro_v4', 'kegel_12w_pro_v3', 'kegel_12w_pro_v2', 'kegel_12w_pro_v1'];
+    const STORAGE_KEY = 'kegel_12w_pro_v14';
+    const LEGACY_KEYS = ['kegel_12w_pro_v13', 'kegel_12w_pro_v12', 'kegel_12w_pro_v11', 'kegel_12w_pro_v10', 'kegel_12w_pro_v9', 'kegel_12w_pro_v8', 'kegel_12w_pro_v7', 'kegel_12w_pro_v6', 'kegel_12w_pro_v5', 'kegel_12w_pro_v4', 'kegel_12w_pro_v3', 'kegel_12w_pro_v2', 'kegel_12w_pro_v1'];
 
     const BADGES = [
       { id: 'first_step', icon: '🌱', enName: 'First Step', zhName: '初試啼聲', enDesc: 'Complete 1st session', zhDesc: '完成第 1 回訓練' },
@@ -823,12 +1157,53 @@
       { week: 12, type: 'graduation', elevator: true,  slow: { sq: 10, rx: 5, reps: 12 }, fast: { sq: 1, rx: 1,   reps: 20 } }
     ];
 
+    const BENEFITS_DATA = {
+      'zh-TW': [
+        { title: '1. 強化核心與骨盆底支撐', body: '骨盆底肌就像人體底部的吊床，規律鍛鍊能穩固支撐膀胱與骨盆器官，提升日常站姿與運動時的深層核心穩定度。' },
+        { title: '2. 提升膀胱控制與日常自信', body: '增強括約肌的收縮耐力與反應速度，有助於改善大笑、咳嗽、打噴嚏或跑跳時的意外滲漏困擾。' },
+        { title: '3. 支援產後與久坐族群保健', body: '幫助經歷懷孕生產、長時間久坐或肌力隨年齡下降的男女，重新喚醒深層肌群活力。' },
+        { title: '4. 增進骨盆循環與親密品質', body: '促進骨盆區域血液循環並提升肌肉掌控力，有助於增進雙方的親密感受與表現。' }
+      ],
+      en: [
+        { title: '1. Stronger Core & Pelvic Support', body: 'Your pelvic floor acts like a supportive hammock; regular training stabilizes your bladder and core posture during daily movement.' },
+        { title: '2. Better Bladder Control', body: 'Builds endurance and quick-twitch control to help prevent accidental leaks when coughing, sneezing, laughing, or exercising.' },
+        { title: '3. Postpartum & Desk-Job Recovery', body: 'Helps both men and women rebuild deep muscle tone weakened by childbirth, prolonged sitting, or aging.' },
+        { title: '4. Enhanced Circulation & Intimacy', body: 'Improves blood flow and muscle control in the pelvic region, supporting overall intimate wellness.' }
+      ]
+    };
+
+    const SAFETY_DATA = {
+      'zh-TW': [
+        { title: '1. 先排空膀胱，切勿在排尿時練習', body: '訓練前請先上完廁所；雖然發力感類似憋尿，但絕對不要在真正小便時頻繁中斷尿流，以免導致膀胱排空不全或泌尿道不適。' },
+        { title: '2. 「徹底放鬆」與「用力收縮」同等重要', body: '每次向上提收後，務必跟著藍色節拍將肌肉完全放軟，避免骨盆底肌長期處於過度緊繃狀態。' },
+        { title: '3. 保持自然呼吸，千萬不要憋氣', body: '練習時把握「吐氣時向上收緊、吸氣時緩慢放鬆」的原則，避免憋氣造成腹壓過高。' },
+        { title: '4. 避免大腿、臀部與小腹代償出力', body: '專注於骨盆底深處的微幅上提感；如果練完覺得肚子痛、腰痠或大腿痠，代表借用了錯誤肌群，請放輕力道。' },
+        { title: '5. 循序漸進，不適即停', body: '遵循本 App 的每日上限與恢復週安排，若訓練過程感到任何疼痛、頭暈或處於懷孕、泌尿道感染期間，請先暫停並諮詢醫師或物理治療師。' }
+      ],
+      en: [
+        { title: '1. Empty Your Bladder First', body: 'Always urinate before starting. Never practice by repeatedly stopping your urine stream mid-flow, as this can lead to incomplete bladder emptying.' },
+        { title: '2. Relaxation Equals Contraction', body: 'Fully release your muscles during the blue relax phase after every squeeze to prevent pelvic floor over-tension.' },
+        { title: '3. Breathe Naturally, Never Hold Your Breath', body: 'Lift as you exhale and release as you inhale to avoid unnecessary abdominal pressure.' },
+        { title: '4. Isolate the Pelvic Floor', body: 'Keep your thighs, glutes, and abs soft—soreness in those areas means other muscles are compensating.' },
+        { title: '5. Listen to Your Body', body: 'Respect the daily session cap and deload weeks. Stop immediately if you feel pain, and consult a healthcare professional if you are pregnant or recovering from surgery.' }
+      ]
+    };
+
     const I18N = {
       en: {
         title: '12-Week Kegel Trainer',
         langBtn: '繁中',
         streak: 'Streak',
+        today: 'Today',
+        log: 'Log',
         days: ['M', 'T', 'W', 'T', 'F', 'S', 'S'],
+        calWeekdays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+        logModalTitle: 'Track Your Progress',
+        tabReps: 'Reps',
+        tabTime: 'Time',
+        chartRepsHeading: 'Daily Sessions (7d)',
+        chartTimeHeading: 'Daily Time (7d)',
+        calTitle: 'Calendar',
         free: 'FREE',
         adTag: 'LOCKED',
         openTag: 'TODAY',
@@ -840,6 +1215,11 @@
         deload: 'Deload',
         grad: 'Graduation',
         elevBadge: '+Elevator',
+        detailSlow: (w) => `Slow: ${w.slow.reps} reps · ${w.slow.sq}s sq / ${w.slow.rx}s rx`,
+        detailFast: (w) => `Fast: ${w.fast.reps} reps · ${w.fast.sq}s sq / ${w.fast.rx}s rx`,
+        detailRest: (sec) => `Mid Rest: ${sec}s`,
+        detailElev: `Elevator 3F: 1F 30% → 2F 60% → 3F 100% (${ELEV_FLOOR_SEC}s/floor × 3 + 4s rx)`,
+        detailNoElev: 'Elevator 3F: None this week',
         ready: 'Ready',
         tapStart: 'Tap Start',
         prep: 'Get Ready',
@@ -863,6 +1243,10 @@
         pocket: 'Pocket Mode',
         pocketTip: 'Tap anywhere to wake',
         safety: 'Breathe naturally; stop immediately if you feel soreness.',
+        wikiModalTitle: 'Pelvic Floor Encyclopedia',
+        wikiTabGuide: 'Guide',
+        wikiTabBenefits: 'Benefits',
+        wikiTabSafety: 'Safety',
         ob1Title: '1. Find the Muscle',
         ob1Body: 'Imagine gently lifting your pelvic floor as if holding urine or gas. Keep thighs, glutes, and abs soft.',
         ob2Title: '2. Sync Your Breath',
@@ -890,7 +1274,16 @@
         title: '12週節拍凱格爾訓練',
         langBtn: 'EN',
         streak: '連續打卡',
+        today: '今日',
+        log: '紀錄',
         days: ['一', '二', '三', '四', '五', '六', '日'],
+        calWeekdays: ['週一', '週二', '週三', '週四', '週五', '週六', '週日'],
+        logModalTitle: '記錄您的進度',
+        tabReps: '次數',
+        tabTime: '時間',
+        chartRepsHeading: '近 7 天訓練次數',
+        chartTimeHeading: '近 7 天訓練時間',
+        calTitle: '日曆',
         free: '免費',
         adTag: '已上鎖',
         openTag: '今日已解',
@@ -902,6 +1295,11 @@
         deload: '恢復週',
         grad: '畢業週',
         elevBadge: '+電梯三段',
+        detailSlow: (w) => `慢肌 ${w.slow.reps} 次 · 緊${w.slow.sq}s / 放${w.slow.rx}s`,
+        detailFast: (w) => `快肌 ${w.fast.reps} 次 · 緊${w.fast.sq}s / 放${w.fast.rx}s`,
+        detailRest: (sec) => `中場休息 ${sec}s`,
+        detailElev: `電梯 3 樓：1F 30% → 2F 60% → 3F 100%（各 ${ELEV_FLOOR_SEC}s × 3 輪 + 放 4s）`,
+        detailNoElev: '電梯 3 樓：本週無電梯階段',
         ready: '準備',
         tapStart: '點擊開始',
         prep: '準備開始',
@@ -925,6 +1323,10 @@
         pocket: '口袋盲操',
         pocketTip: '點擊螢幕任意處喚醒',
         safety: '自然呼吸勿憋氣，若感到肌肉痠痛請立即休息。',
+        wikiModalTitle: '凱格爾訓練百科',
+        wikiTabGuide: '發力教學',
+        wikiTabBenefits: '鍛鍊好處',
+        wikiTabSafety: '注意事項',
         ob1Title: '1. 找準骨盆底肌',
         ob1Body: '想像在忍住排尿或排氣時，骨盆底肌微微向上提收；大腿、臀部與腹部保持柔軟不代償。',
         ob2Title: '2. 呼吸配合節拍',
@@ -950,15 +1352,16 @@
       }
     };
 
-    function todayKey() {
-      const d = new Date();
+    function dateToKey(d) {
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
+
+    function todayKey() { return dateToKey(new Date()); }
 
     function yesterdayKey() {
       const d = new Date();
       d.setDate(d.getDate() - 1);
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      return dateToKey(d);
     }
 
     function detectLang() {
@@ -972,6 +1375,7 @@
       streak: 0,
       lastCheckinDate: null,
       weekCheckins: [],
+      historyByDate: {},
       dailyDate: todayKey(),
       dailyCount: 0,
       totalSessions: 0,
@@ -987,7 +1391,14 @@
     let currentWeekIdx = 0;
     let pendingAdWeekIdx = null;
 
-    // Onboarding hold test
+    // Progress Log Modal state
+    let chartMode = 'reps';
+    let calYear = new Date().getFullYear();
+    let calMonth = new Date().getMonth();
+    let selectedDateKey = todayKey();
+
+    // 3-Tab Encyclopedia & Onboarding state
+    let activeWikiTab = 'guide'; // 'guide' | 'benefits' | 'safety'
     let obStep = 1;
     let holdTimer = null;
     let holdSec = 0;
@@ -997,6 +1408,7 @@
     let steps = [];
     let stepIdx = 0;
     let stepRemain = 0;
+    let sessionSecElapsed = 0;
     let tickTimer = null;
     let audioCtx = null;
     let wakeLockSentinel = null;
@@ -1015,6 +1427,10 @@
         state.adUnlockedWeek = null;
         changed = true;
       }
+      if (!state.historyByDate || typeof state.historyByDate !== 'object') {
+        state.historyByDate = {};
+        changed = true;
+      }
       if (changed) saveState();
     }
 
@@ -1027,9 +1443,16 @@
             if (legacy) { raw = legacy; break; }
           }
         }
-        if (!raw) return { ...defaultState };
+        if (!raw) return { ...defaultState, historyByDate: {} };
         const p = JSON.parse(raw);
-        const merged = { ...defaultState, ...p };
+        const merged = {
+          ...defaultState,
+          ...p,
+          historyByDate: (p.historyByDate && typeof p.historyByDate === 'object') ? p.historyByDate : {}
+        };
+        if (merged.dailyDate === todayKey() && merged.dailyCount > 0 && !merged.historyByDate[todayKey()]) {
+          merged.historyByDate[todayKey()] = { count: merged.dailyCount, sec: merged.dailyCount * 120 };
+        }
         if (merged.dailyDate !== todayKey()) {
           merged.dailyDate = todayKey();
           merged.dailyCount = 0;
@@ -1041,7 +1464,7 @@
         }
         return merged;
       } catch {
-        return { ...defaultState };
+        return { ...defaultState, historyByDate: {} };
       }
     }
 
@@ -1111,7 +1534,6 @@
       } catch {}
     }
 
-    // 高度可辨識的四種主提示音 + 各步驟全程一致的倒數音色
     function playCue(cue) {
       if (!state.sound || !audioCtx) return;
       if (cue === 'tick-squeeze') {
@@ -1171,14 +1593,10 @@
     function playCountdownTick(kind, remain) {
       if (!running || remain <= 0) return;
       if (kind === 'relax') {
-        if (Number.isInteger(remain) || remain % 1 === 0.5) {
-          playCue('tick-relax');
-        }
+        if (Number.isInteger(remain) || remain % 1 === 0.5) playCue('tick-relax');
         return;
       }
-      if (Number.isInteger(remain)) {
-        playCue(`tick-${kind}`);
-      }
+      if (Number.isInteger(remain)) playCue(`tick-${kind}`);
     }
 
     function vibrate(pat) {
@@ -1186,7 +1604,6 @@
       try { navigator.vibrate(pat); } catch {}
     }
 
-    // Screen Wake Lock API
     async function requestWakeLock() {
       if (!('wakeLock' in navigator)) return;
       try {
@@ -1252,9 +1669,15 @@
       for (let i = 0; i < 7; i++) {
         const d = new Date(now);
         d.setDate(now.getDate() + mondayOffset + i);
-        keys.push(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`);
+        keys.push(dateToKey(d));
       }
       return keys;
+    }
+
+    function getDayLog(key) {
+      const entry = state.historyByDate?.[key];
+      if (!entry) return { count: 0, sec: 0 };
+      return { count: Number(entry.count || 0), sec: Number(entry.sec || 0) };
     }
 
     function renderUI() {
@@ -1264,9 +1687,10 @@
       document.getElementById('appTitle').textContent = t.title;
       document.getElementById('langBtn').textContent = t.langBtn;
       document.getElementById('lblStreak').textContent = t.streak;
-      document.getElementById('lblToday').textContent = state.lang === 'zh-TW' ? `今日 (${state.dailyCount}/${DAILY_LIMIT})` : `Today (${state.dailyCount}/${DAILY_LIMIT})`;
+      document.getElementById('lblToday').textContent = t.today;
+      document.getElementById('lblLog').textContent = t.log;
       document.getElementById('streakVal').textContent = `🔥 ${state.streak}${state.lang === 'zh-TW' ? '天' : 'd'}`;
-      document.getElementById('todayVal').textContent = `${state.dailyCount} / ${DAILY_LIMIT}`;
+      document.getElementById('todayVal').textContent = `${state.dailyCount}/${DAILY_LIMIT}`;
       document.getElementById('badgeCount').textContent = `${state.badges.length}/${BADGES.length}`;
       document.getElementById('safetyNote').textContent = t.safety;
       document.getElementById('resetBtn').textContent = t.reset;
@@ -1277,19 +1701,17 @@
       document.getElementById('floor2').textContent = t.f2;
       document.getElementById('floor3').textContent = t.f3;
 
-      // Mon-Sun dots
       const keys = getCurrentWeekKeys();
       const dotsEl = document.getElementById('weekDots');
       dotsEl.innerHTML = '';
       keys.forEach((k, idx) => {
-        const done = state.weekCheckins.includes(k);
+        const done = state.weekCheckins.includes(k) || getDayLog(k).count > 0;
         const div = document.createElement('div');
         div.className = `day-dot ${done ? 'done' : ''}`;
         div.innerHTML = `<span>${t.days[idx]}</span><span class="circle-dot">${done ? '✓' : ''}</span>`;
         dotsEl.appendChild(div);
       });
 
-      // 12-week strip
       const strip = document.getElementById('weekStrip');
       strip.innerHTML = '';
       WEEKS.forEach((w, idx) => {
@@ -1314,9 +1736,7 @@
         strip.appendChild(chip);
       });
 
-      if (!isWeekUnlocked(WEEKS[currentWeekIdx].week)) {
-        currentWeekIdx = 0;
-      }
+      if (!isWeekUnlocked(WEEKS[currentWeekIdx].week)) currentWeekIdx = 0;
 
       const w = WEEKS[currentWeekIdx];
       const typeTag = w.type === 'deload' ? t.deload : (w.type === 'graduation' ? t.grad : t.normal);
@@ -1327,6 +1747,13 @@
       if (w.week === 1) statusText = t.statusFree;
       else if (isWeekUnlocked(w.week)) statusText = t.statusUnlocked;
       document.getElementById('planBadge').textContent = statusText + elevTag;
+
+      const detailEl = document.getElementById('planDetail');
+      detailEl.innerHTML = `
+        <div class="item"><span class="dot-slow">●</span><span>${t.detailSlow(w)}</span></div>
+        <div class="item"><span class="dot-fast">●</span><span>${t.detailFast(w)}</span></div>
+        <div class="item full"><span class="dot-rest">●</span><span>${t.detailRest(REST_SEC)} · ${w.elevator ? t.detailElev : t.detailNoElev}</span></div>
+      `;
 
       const startBtn = document.getElementById('startBtn');
       if (running) {
@@ -1347,6 +1774,10 @@
       document.getElementById('soundBtn').textContent = state.sound ? t.soundOn : t.soundOff;
       document.getElementById('vibBtn').classList.toggle('on', state.vibrate);
       document.getElementById('vibBtn').textContent = state.vibrate ? t.vibOn : t.vibOff;
+
+      if (document.getElementById('onboardingModal').classList.contains('open')) {
+        renderWikiModal();
+      }
     }
 
     function setCircle(cls, phase, num, sub, elevFloor = 0, bannerText = '') {
@@ -1388,6 +1819,7 @@
       initAudio();
       requestWakeLock();
       running = true;
+      sessionSecElapsed = 0;
       renderUI();
 
       const t = tr();
@@ -1398,6 +1830,7 @@
       clearInterval(tickTimer);
       tickTimer = setInterval(() => {
         prep--;
+        sessionSecElapsed += 1;
         if (prep > 0) {
           setCircle('ready', t.prep, prep, t.prepSub, 0, '');
           playCue('start');
@@ -1456,6 +1889,7 @@
 
       tickTimer = setInterval(() => {
         stepRemain = Math.max(0, Number((stepRemain - delta).toFixed(1)));
+        sessionSecElapsed += delta;
         if (stepRemain > 0) {
           playCountdownTick(s.kind, stepRemain);
           if (s.kind === 'elev-notice') {
@@ -1500,6 +1934,7 @@
 
     function completeSession() {
       const w = WEEKS[currentWeekIdx];
+      const elapsed = Math.max(1, Math.round(sessionSecElapsed));
       stopTraining(true);
 
       const today = todayKey();
@@ -1512,6 +1947,12 @@
       state.dailyDate = today;
       state.dailyCount = Math.min(DAILY_LIMIT, state.dailyCount + 1);
       state.totalSessions += 1;
+
+      const prevLog = getDayLog(today);
+      state.historyByDate[today] = {
+        count: Math.min(DAILY_LIMIT, prevLog.count + 1),
+        sec: prevLog.sec + elapsed
+      };
 
       const newlyEarned = [];
       if (state.totalSessions >= 1) { const b = awardBadge('first_step'); if (b) newlyEarned.push(b); }
@@ -1538,11 +1979,198 @@
       triggerInterstitialAd();
     }
 
-    // Onboarding
-    function openOnboarding() {
-      obStep = 1;
-      renderOnboarding();
+    // Progress Log Modal (Trend SVG + Calendar Rings)
+    function openLogModal() {
+      const now = new Date();
+      calYear = now.getFullYear();
+      calMonth = now.getMonth();
+      selectedDateKey = todayKey();
+      renderLogModal();
+      document.getElementById('logModal').classList.add('open');
+    }
+
+    function renderLogModal() {
+      const t = tr();
+      document.getElementById('logModalTitle').textContent = t.logModalTitle;
+      document.getElementById('tabReps').textContent = t.tabReps;
+      document.getElementById('tabTime').textContent = t.tabTime;
+      document.getElementById('tabReps').classList.toggle('active', chartMode === 'reps');
+      document.getElementById('tabTime').classList.toggle('active', chartMode === 'time');
+      document.getElementById('chartHeading').textContent = chartMode === 'reps' ? t.chartRepsHeading : t.chartTimeHeading;
+      document.getElementById('calTitle').textContent = t.calTitle;
+      document.getElementById('calSubtitle').textContent = selectedDateKey;
+      document.getElementById('logCloseBtn').textContent = t.close;
+
+      renderTrendChart();
+      renderCalendar();
+      renderSelectedDayDetail();
+    }
+
+    function renderTrendChart() {
+      const points = [];
+      const now = new Date();
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date(now);
+        d.setDate(now.getDate() - i);
+        const key = dateToKey(d);
+        const log = getDayLog(key);
+        const val = chartMode === 'reps' ? log.count : Number((log.sec / 60).toFixed(1));
+        points.push({ key, label: `${d.getMonth() + 1}/${d.getDate()}`, val });
+      }
+
+      const maxVal = Math.max(chartMode === 'reps' ? DAILY_LIMIT : 4, ...points.map(p => p.val));
+      const w = 360, h = 136;
+      const padL = 34, padR = 16, padT = 22, padB = 24;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+
+      const coords = points.map((p, idx) => {
+        const x = padL + (points.length === 1 ? plotW / 2 : (idx / (points.length - 1)) * plotW);
+        const y = padT + plotH - (Math.min(maxVal, p.val) / maxVal) * plotH;
+        return { ...p, x, y };
+      });
+
+      const activeIdx = Math.max(0, coords.findIndex(c => c.key === selectedDateKey));
+      const star = coords[activeIdx] || coords[coords.length - 1];
+
+      let pathD = '';
+      coords.forEach((c, idx) => {
+        if (idx === 0) {
+          pathD = `M ${c.x.toFixed(1)} ${c.y.toFixed(1)}`;
+        } else {
+          const prev = coords[idx - 1];
+          const cx = ((prev.x + c.x) / 2).toFixed(1);
+          pathD += ` C ${cx} ${prev.y.toFixed(1)}, ${cx} ${c.y.toFixed(1)}, ${c.x.toFixed(1)} ${c.y.toFixed(1)}`;
+        }
+      });
+
+      const gridLines = [0, 0.5, 1].map(ratio => {
+        const y = (padT + plotH * (1 - ratio)).toFixed(1);
+        const lbl = chartMode === 'reps' ? Math.round(maxVal * ratio) : `${(maxVal * ratio).toFixed(1)}m`;
+        return `
+          <line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="rgba(255,255,255,0.22)" stroke-width="1" />
+          <text x="${padL - 6}" y="${Number(y) + 4}" text-anchor="end" fill="rgba(255,255,255,0.78)" font-size="10">${lbl}</text>
+        `;
+      }).join('');
+
+      const nodes = coords.map(c => {
+        const isSel = c.key === selectedDateKey;
+        return `
+          <g class="chart-node" data-key="${c.key}">
+            <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${isSel ? 6 : 4}" fill="${isSel ? '#F59E0B' : '#FFF'}" stroke="#4338CA" stroke-width="2" />
+            <text x="${c.x.toFixed(1)}" y="${h - 6}" text-anchor="middle" fill="${isSel ? '#FDE68A' : 'rgba(255,255,255,0.82)'}" font-size="10" font-weight="${isSel ? '800' : '600'}">${c.label}</text>
+          </g>
+        `;
+      }).join('');
+
+      const starPin = `
+        <line x1="${star.x.toFixed(1)}" y1="${star.y.toFixed(1)}" x2="${star.x.toFixed(1)}" y2="${Math.max(18, star.y - 18).toFixed(1)}" stroke="#FBBF24" stroke-width="2" />
+        <circle cx="${star.x.toFixed(1)}" cy="${Math.max(14, star.y - 22).toFixed(1)}" r="10" fill="#F59E0B" stroke="#FFF" stroke-width="1.5" />
+        <text x="${star.x.toFixed(1)}" y="${Math.max(17.5, star.y - 18.5).toFixed(1)}" text-anchor="middle" fill="#FFF" font-size="10" font-weight="900">★</text>
+      `;
+
+      const wrap = document.getElementById('chartWrap');
+      wrap.innerHTML = `<svg viewBox="0 0 ${w} ${h}" aria-label="Trend Chart">${gridLines}<path d="${pathD}" fill="none" stroke="#FFF" stroke-width="3" stroke-linecap="round" />${nodes}${starPin}</svg>`;
+      wrap.querySelectorAll('.chart-node').forEach(el => {
+        el.onclick = () => {
+          selectedDateKey = el.dataset.key;
+          renderLogModal();
+        };
+      });
+    }
+
+    function renderCalendar() {
+      const t = tr();
+      document.getElementById('calMonthLbl').textContent = state.lang === 'zh-TW' ? `${calMonth + 1}月` : new Date(calYear, calMonth, 1).toLocaleString('en', { month: 'short' });
+
+      const wdEl = document.getElementById('calWeekdays');
+      wdEl.innerHTML = t.calWeekdays.map(d => `<span>${d}</span>`).join('');
+
+      const grid = document.getElementById('calGrid');
+      grid.innerHTML = '';
+
+      const firstDay = new Date(calYear, calMonth, 1).getDay();
+      const offset = firstDay === 0 ? 6 : firstDay - 1;
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      const radius = 15;
+      const circ = 2 * Math.PI * radius;
+
+      for (let i = 0; i < offset; i++) {
+        const blank = document.createElement('div');
+        blank.className = 'cal-cell empty';
+        grid.appendChild(blank);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const key = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const count = getDayLog(key).count;
+        const ratio = Math.min(1, count / DAILY_LIMIT);
+        const dash = (circ * ratio).toFixed(1);
+
+        const btn = document.createElement('button');
+        btn.className = `cal-cell ${key === selectedDateKey ? 'selected' : ''}`;
+        btn.innerHTML = `
+          <svg class="cal-ring" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="${radius}" fill="none" stroke="rgba(79,70,229,0.16)" stroke-width="2.6" />
+            ${ratio > 0 ? `<circle cx="18" cy="18" r="${radius}" fill="none" stroke="#4F46E5" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="${dash} ${circ.toFixed(1)}" />` : ''}
+          </svg>
+          <span>${day}</span>
+        `;
+        btn.onclick = () => {
+          selectedDateKey = key;
+          renderLogModal();
+        };
+        grid.appendChild(btn);
+      }
+    }
+
+    function renderSelectedDayDetail() {
+      const log = getDayLog(selectedDateKey);
+      const mins = (log.sec / 60).toFixed(1);
+      document.getElementById('calDetailDate').textContent = selectedDateKey;
+      document.getElementById('calDetailVal').textContent = state.lang === 'zh-TW'
+        ? `${log.count} / ${DAILY_LIMIT} 次（${mins} 分鐘）`
+        : `${log.count} / ${DAILY_LIMIT} reps (${mins}m)`;
+    }
+
+    // 3-Tab Encyclopedia & Onboarding
+    function openOnboarding(tab = 'guide') {
+      activeWikiTab = tab;
+      if (tab === 'guide') obStep = 1;
+      renderWikiModal();
       document.getElementById('onboardingModal').classList.add('open');
+    }
+
+    function renderWikiModal() {
+      const t = tr();
+      document.getElementById('wikiModalTitle').textContent = t.wikiModalTitle;
+      document.getElementById('wikiCloseBtn').textContent = t.close;
+
+      const tabGuide = document.getElementById('tabGuide');
+      const tabBenefits = document.getElementById('tabBenefits');
+      const tabSafety = document.getElementById('tabSafety');
+      tabGuide.textContent = t.wikiTabGuide;
+      tabBenefits.textContent = t.wikiTabBenefits;
+      tabSafety.textContent = t.wikiTabSafety;
+
+      tabGuide.className = `wiki-tab ${activeWikiTab === 'guide' ? 'active-guide' : ''}`;
+      tabBenefits.className = `wiki-tab ${activeWikiTab === 'benefits' ? 'active-benefits' : ''}`;
+      tabSafety.className = `wiki-tab ${activeWikiTab === 'safety' ? 'active-safety' : ''}`;
+
+      document.getElementById('panelGuide').style.display = activeWikiTab === 'guide' ? 'flex' : 'none';
+      document.getElementById('panelBenefits').style.display = activeWikiTab === 'benefits' ? 'flex' : 'none';
+      document.getElementById('panelSafety').style.display = activeWikiTab === 'safety' ? 'flex' : 'none';
+
+      renderOnboarding();
+
+      const langKey = state.lang === 'zh-TW' ? 'zh-TW' : 'en';
+      document.getElementById('panelBenefits').innerHTML = BENEFITS_DATA[langKey]
+        .map(item => `<div class="wiki-card"><strong>${item.title}</strong><span>${item.body}</span></div>`)
+        .join('');
+
+      document.getElementById('panelSafety').innerHTML = SAFETY_DATA[langKey]
+        .map(item => `<div class="wiki-card"><strong>${item.title}</strong><span>${item.body}</span></div>`)
+        .join('');
     }
 
     function renderOnboarding() {
@@ -1570,7 +2198,7 @@
         document.getElementById('obTitle').textContent = t.ob3Title;
         document.getElementById('obBody').textContent = t.ob3Body;
         holdBtn.style.display = 'block';
-        holdBtn.textContent = t.holdBtn;
+        if (holdSec < 5) holdBtn.textContent = t.holdBtn;
         skipBtn.textContent = t.skip;
         nextBtn.textContent = t.startW1;
       }
@@ -1667,7 +2295,29 @@
       renderUI();
       if (!running) resetCircle();
     };
-    document.getElementById('helpBtn').onclick = openOnboarding;
+    document.getElementById('logBtn').onclick = openLogModal;
+    document.getElementById('logCloseBtn').onclick = () => document.getElementById('logModal').classList.remove('open');
+    document.getElementById('tabReps').onclick = () => { chartMode = 'reps'; renderLogModal(); };
+    document.getElementById('tabTime').onclick = () => { chartMode = 'time'; renderLogModal(); };
+    document.getElementById('calPrevBtn').onclick = () => {
+      calMonth--;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      renderCalendar();
+    };
+    document.getElementById('calNextBtn').onclick = () => {
+      calMonth++;
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      renderCalendar();
+    };
+
+    document.getElementById('helpBtn').onclick = () => openOnboarding('guide');
+    document.getElementById('tabGuide').onclick = () => { activeWikiTab = 'guide'; renderWikiModal(); };
+    document.getElementById('tabBenefits').onclick = () => { activeWikiTab = 'benefits'; renderWikiModal(); };
+    document.getElementById('tabSafety').onclick = () => { activeWikiTab = 'safety'; renderWikiModal(); };
+    document.getElementById('wikiCloseBtn').onclick = () => {
+      stopHoldTest();
+      document.getElementById('onboardingModal').classList.remove('open');
+    };
     document.getElementById('obSkipBtn').onclick = finishOnboarding;
     document.getElementById('obNextBtn').onclick = () => {
       if (obStep < 3) { obStep++; renderOnboarding(); }
@@ -1726,7 +2376,7 @@
     normalizeDailyState();
     renderUI();
     resetCircle();
-    if (!state.onboardingDone) openOnboarding();
+    if (!state.onboardingDone) openOnboarding('guide');
   </script>
 </body>
 </html>
