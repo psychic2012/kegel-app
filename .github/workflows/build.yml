@@ -22,6 +22,7 @@ jobs:
           npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor-community/admob@6
           npx cap init "12-Week Kegel Trainer" "com.kegel.trainer12w" --web-dir=www
           npx cap add android
+          sed -i 's/minSdkVersion = [0-9]*/minSdkVersion = 24/g' android/variables.gradle
           sed -i 's|</application>|<meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-2112482267620871~7022843268"/></application>|g' android/app/src/main/AndroidManifest.xml
           npx cap sync
 
